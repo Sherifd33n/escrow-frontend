@@ -11,6 +11,7 @@ import DisputeModal from "../../components/dashboard/DisputeModal";
 import SettingsTab from "../../components/dashboard/SettingsTab";
 import WalletTab from "../../components/dashboard/WalletTab";
 import SubscriptionsTab from "../../components/dashboard/SubscriptionsTab";
+import PremiumFeatureTeasers from "../../components/dashboard/PremiumFeatureTeasers";
 import ReviewModal from "../../components/dashboard/ReviewModal";
 import SubmittedDeliverablesViewer from "../../components/dashboard/SubmittedDeliverablesViewer";
 import { MilestoneDeadlineCountdown, TransactionDeadlinePill } from "../../components/dashboard/DeadlineBadge";
@@ -247,16 +248,14 @@ export default function ClientDashboard({
     const hasMilestones = Array.isArray(t.milestones) && t.milestones.length > 0;
     const hasExplicitFunded = hasMilestones && t.milestones.some((m) => m.is_funded !== undefined);
 
-    let paid = 0;
-    if (t.status === "completed") {
-      paid = totalAmount;
-    } else if (hasExplicitFunded) {
-      paid = t.milestones
-        .filter((m) => !!m.is_funded)
-        .reduce((s, m) => s + parseFloat(m.amount || 0), 0);
-    } else {
-      paid = Math.min(totalAmount, escrowBalance + releasedAmount);
-    }
+    const paid =
+      t.status === "completed"
+        ? totalAmount
+        : hasExplicitFunded
+          ? t.milestones
+              .filter((m) => !!m.is_funded)
+              .reduce((s, m) => s + parseFloat(m.amount || 0), 0)
+          : Math.min(totalAmount, escrowBalance + releasedAmount);
 
     const remaining = Math.max(0, totalAmount - paid);
 
@@ -836,6 +835,10 @@ export default function ClientDashboard({
                 </div>
               ))}
             </div>
+
+            {/* Soft-Gated Premium Feature Teasers (only for non-subscribed users) */}
+            <PremiumFeatureTeasers navigate={navigate} />
+
             {/* Recent Transactions */}
             <div
               style={{

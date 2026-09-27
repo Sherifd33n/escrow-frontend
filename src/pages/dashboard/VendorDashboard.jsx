@@ -12,6 +12,7 @@ import PortfolioModal from "../../components/dashboard/PortfolioModal";
 import ReviewModal from "../../components/dashboard/ReviewModal";
 import SubmitDeliverableModal from "../../components/dashboard/SubmitDeliverableModal";
 import SubmittedDeliverablesViewer from "../../components/dashboard/SubmittedDeliverablesViewer";
+import PremiumFeatureTeasers from "../../components/dashboard/PremiumFeatureTeasers";
 import { MilestoneDeadlineCountdown, TransactionDeadlinePill } from "../../components/dashboard/DeadlineBadge";
 import { users, transactions, wallet } from "../../utils/api";
 import { sseEmitter } from "../../utils/useSSE";
@@ -26,7 +27,7 @@ const VENDOR_TABS = [
   ["settings", "manage_accounts", "Account"],
 ];
 
-export default function VendorDashboard({ user, onLogout, onUserUpdate }) {
+export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate }) {
   const [tab, setTab] = useState("overview");
   const [drawer, setDrawer] = useState(false);
   const [detail, setDetail] = useState(null);
@@ -678,6 +679,9 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate }) {
                 </div>
               ))}
             </div>
+
+            {/* Soft-Gated Premium Feature Teasers (only for non-subscribed users) */}
+            <PremiumFeatureTeasers navigate={navigate} />
 
             {/* Active jobs quick view */}
             <div

@@ -993,11 +993,42 @@ const ScopeModal = ({ catLabel, currentAmount, transactionId, initialScope, onCl
                 </div>
               </div>
 
-              <div style={{ display: "flex", gap: 10 }}>
-                <Btn variant="outline" onClick={() => setRes(null)} style={{ flex: 1 }}>
+              <div
+                style={{
+                  display: "flex",
+                  gap: 10,
+                  flexWrap: "wrap",
+                  alignItems: "center",
+                }}
+              >
+                <Btn
+                  variant="outline"
+                  onClick={() => setRes(null)}
+                  style={{
+                    flex: "1 1 140px",
+                    minWidth: "120px",
+                    width: "100%",
+                    minHeight: 44,
+                    padding: "11px 16px",
+                    fontSize: 14,
+                    boxSizing: "border-box",
+                  }}
+                >
                   ← Regenerate
                 </Btn>
-                <Btn variant="teal" onClick={handleUseScope} style={{ flex: 1 }}>
+                <Btn
+                  variant="teal"
+                  onClick={handleUseScope}
+                  style={{
+                    flex: "1 1 180px",
+                    minWidth: "160px",
+                    width: "100%",
+                    minHeight: 44,
+                    padding: "11px 16px",
+                    fontSize: 14,
+                    boxSizing: "border-box",
+                  }}
+                >
                   Use This Scope →
                 </Btn>
               </div>
