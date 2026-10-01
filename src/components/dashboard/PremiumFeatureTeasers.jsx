@@ -1,6 +1,19 @@
+/* ── SUBSCRIPTION SYSTEM COMMENTED OUT (PURE ESCROW FEE COMMISSION MODEL) ──
+ * All features now operate with flat 3.5% commission without subscription paywalls.
+ * Original imports and component preserved below in comments for future re-enabling.
+ */
+
+/*
 import { useState, useEffect } from "react";
 import { subscriptions } from "../../utils/api";
+*/
 
+export default function PremiumFeatureTeasers() {
+  // Disabled under flat 3.5% commission model
+  return null;
+}
+
+/* ── ORIGINAL CODE PRESERVED FOR FUTURE RE-ENABLING ──
 const TEASER_FEATURES = [
   {
     id: "ai_auditor",
@@ -72,35 +85,8 @@ const TEASER_FEATURES = [
   },
 ];
 
-export default function PremiumFeatureTeasers({ navigate }) {
-  const [isSubscribed, setIsSubscribed] = useState(null);
+export function OriginalPremiumFeatureTeasers({ navigate }) {
   const [hoveredCard, setHoveredCard] = useState(null);
-
-  useEffect(() => {
-    let isMounted = true;
-    subscriptions
-      .getCurrent()
-      .then(({ data }) => {
-        if (!isMounted) return;
-        if (data && data.subscription && data.subscription.status === "active" && data.subscription.plan) {
-          setIsSubscribed(true);
-        } else {
-          setIsSubscribed(false);
-        }
-      })
-      .catch(() => {
-        if (isMounted) setIsSubscribed(false);
-      });
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
-
-  // If already subscribed or loading check, don't show teasers
-  if (isSubscribed === null || isSubscribed === true) {
-    return null;
-  }
 
   const handleUpgradeClick = () => {
     if (typeof navigate === "function") {
@@ -121,7 +107,6 @@ export default function PremiumFeatureTeasers({ navigate }) {
         overflow: "hidden",
       }}
     >
-      {/* Background glow & decorative elements */}
       <div
         style={{
           position: "absolute",
@@ -147,7 +132,6 @@ export default function PremiumFeatureTeasers({ navigate }) {
         }}
       />
 
-      {/* Header section */}
       <div
         style={{
           display: "flex",
@@ -226,14 +210,6 @@ export default function PremiumFeatureTeasers({ navigate }) {
             transition: "all 0.2s ease",
             alignSelf: "center",
           }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.transform = "translateY(-2px)";
-            e.currentTarget.style.boxShadow = "0 6px 20px rgba(130,249,190,0.45)";
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.transform = "translateY(0)";
-            e.currentTarget.style.boxShadow = "0 4px 16px rgba(130,249,190,0.35)";
-          }}
         >
           <span>View All Plans</span>
           <span className="msym" style={{ fontSize: 16 }}>
@@ -242,7 +218,6 @@ export default function PremiumFeatureTeasers({ navigate }) {
         </button>
       </div>
 
-      {/* Grid of Soft-Gated Cards */}
       <div
         style={{
           display: "grid",
@@ -281,7 +256,6 @@ export default function PremiumFeatureTeasers({ navigate }) {
                 overflow: "hidden",
               }}
             >
-              {/* Top Row: Icon & Plan requirement badge */}
               <div
                 style={{
                   display: "flex",
@@ -327,7 +301,6 @@ export default function PremiumFeatureTeasers({ navigate }) {
                 </div>
               </div>
 
-              {/* Title & Description */}
               <div
                 style={{
                   fontSize: 14.5,
@@ -351,7 +324,6 @@ export default function PremiumFeatureTeasers({ navigate }) {
                 {feat.description}
               </p>
 
-              {/* Soft-Gated Preview Box (Blurred background with unlock overlay) */}
               <div
                 style={{
                   position: "relative",
@@ -363,7 +335,6 @@ export default function PremiumFeatureTeasers({ navigate }) {
                   marginBottom: 12,
                 }}
               >
-                {/* Preview Content (Blurred slightly to tease) */}
                 <div
                   style={{
                     filter: "blur(1.5px)",
@@ -421,7 +392,6 @@ export default function PremiumFeatureTeasers({ navigate }) {
                   </div>
                 </div>
 
-                {/* Frosted Glass Lock Overlay */}
                 <div
                   style={{
                     position: "absolute",
@@ -465,7 +435,6 @@ export default function PremiumFeatureTeasers({ navigate }) {
                 </div>
               </div>
 
-              {/* Action Button */}
               <div
                 style={{
                   display: "flex",
@@ -504,7 +473,6 @@ export default function PremiumFeatureTeasers({ navigate }) {
         })}
       </div>
 
-      {/* Footer reassurance bar */}
       <div
         style={{
           marginTop: 18,
@@ -570,3 +538,4 @@ export default function PremiumFeatureTeasers({ navigate }) {
     </div>
   );
 }
+── END ORIGINAL COMPONENT ── */

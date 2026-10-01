@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { T } from "../tokens";
 import { Btn, Spin } from "../components/ui";
-import { payments, wallet, subscriptions } from "../utils/api";
+import { payments, wallet /* , subscriptions */ } from "../utils/api";
 import { sseEmitter } from "../utils/useSSE";
 
 export default function PaystackCallback({ navigate }) {
@@ -41,15 +41,15 @@ export default function PaystackCallback({ navigate }) {
       try {
         let data, apiErr;
 
+        /* SUBSCRIPTION DISABLED — kept for future re-enabling
         if (isSubscription) {
-          // Subscription payment: verify and activate plan server-side
           const res = await subscriptions.verifyPayment(reference);
           data = res.data;
           apiErr = res.error;
-          // Clean up sessionStorage flags
           sessionStorage.removeItem("sub_pending_reference");
           sessionStorage.removeItem("sub_pending_plan");
-        } else {
+        } else */
+        {
           // Wallet-funding payment
           const res = await payments.verify(reference);
           data = res.data;

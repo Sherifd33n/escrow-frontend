@@ -13,6 +13,7 @@ import ReviewModal from "../../components/dashboard/ReviewModal";
 import SubmitDeliverableModal from "../../components/dashboard/SubmitDeliverableModal";
 import SubmittedDeliverablesViewer from "../../components/dashboard/SubmittedDeliverablesViewer";
 import PremiumFeatureTeasers from "../../components/dashboard/PremiumFeatureTeasers";
+import DeveloperApiTab from "../../components/dashboard/DeveloperApiTab";
 import { MilestoneDeadlineCountdown, TransactionDeadlinePill } from "../../components/dashboard/DeadlineBadge";
 import { users, transactions, wallet } from "../../utils/api";
 import { sseEmitter } from "../../utils/useSSE";
@@ -24,6 +25,7 @@ const VENDOR_TABS = [
   ["wallet", "account_balance_wallet", "Wallet"],
   ["disputes", "gavel", "Disputes"],
   ["kyc", "badge", "KYC"],
+  ["developer", "api", "Developer API"],
   ["settings", "manage_accounts", "Account"],
 ];
 
@@ -2110,6 +2112,9 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
             ))}
           </div>
         )}
+
+        {/* ── DEVELOPER API ── */}
+        {tab === "developer" && <DeveloperApiTab />}
 
         {/* ── SETTINGS ── */}
         {tab === "settings" && (

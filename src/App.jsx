@@ -14,7 +14,7 @@ import ResetPasswordPage from "./pages/ResetPasswordPage";
 import ClientDashboard from "./pages/dashboard/ClientDashboard";
 import VendorDashboard from "./pages/dashboard/VendorDashboard";
 import ServicesPage from "./pages/servicesPage";
-import SubscriptionPage from "./pages/SubscriptionPage";
+// import SubscriptionPage from "./pages/SubscriptionPage";
 import AdminPanel from "./components/dashboard/AdminPanel";
 import PaystackCallback from "./pages/PaystackCallback";
 
@@ -73,7 +73,7 @@ export default function App() {
         const { data, error } = await auth.me();
         if (data && !error) {
           setUser(data);
-        } else if (!user) {
+        } else {
           clearToken();
           setUser(null);
         }
@@ -243,9 +243,10 @@ export default function App() {
       )}
       {page === "services" && <ServicesPage navigate={navigate} user={user} />}
 
-      {page === "subscription" && (
+      {/* [SUBSCRIPTION SYSTEM COMMENTED OUT - PURE ESCROW FEE COMMISSION MODEL] */}
+      {/* {page === "subscription" && (
         <SubscriptionPage navigate={navigate} user={user} />
-      )}
+      )} */}
       {page === "dashboard" && user && (
         <Dashboard
           user={user}

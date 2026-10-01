@@ -11,6 +11,7 @@ import DisputeModal from "../../components/dashboard/DisputeModal";
 import SettingsTab from "../../components/dashboard/SettingsTab";
 import WalletTab from "../../components/dashboard/WalletTab";
 import SubscriptionsTab from "../../components/dashboard/SubscriptionsTab";
+import DeveloperApiTab from "../../components/dashboard/DeveloperApiTab";
 import PremiumFeatureTeasers from "../../components/dashboard/PremiumFeatureTeasers";
 import ReviewModal from "../../components/dashboard/ReviewModal";
 import SubmittedDeliverablesViewer from "../../components/dashboard/SubmittedDeliverablesViewer";
@@ -24,6 +25,7 @@ const TABS = [
   ["transactions", "dashboard", "Transactions"],
   ["wallet", "account_balance_wallet", "Wallet"],
   ["payments", "receipt_long", "Payments"],
+  ["developer", "api", "Developer API"],
   ["kyc", "badge", "KYC"],
   ["disputes", "gavel", "Disputes"],
   ["settings", "manage_accounts", "Account"],
@@ -1003,7 +1005,8 @@ export default function ClientDashboard({
                 </span>{" "}
                 Browse Services
               </button>
-              <button
+              {/* [SUBSCRIPTION SYSTEM COMMENTED OUT - PURE ESCROW FEE COMMISSION MODEL] */}
+              {/* <button
                 onClick={() => navigate("subscription")}
                 style={{
                   display: "inline-flex",
@@ -1023,7 +1026,7 @@ export default function ClientDashboard({
                   diamond
                 </span>{" "}
                 Subscription Plans
-              </button>
+              </button> */}
             </div>
           </div>
         )}
@@ -1874,6 +1877,11 @@ export default function ClientDashboard({
             payments={payments}
             onPaymentSuccess={fetchDashboardData}
           />
+        )}
+
+        {/* ── DEVELOPER API ── */}
+        {tab === "developer" && (
+          <DeveloperApiTab user={user} />
         )}
 
         {/* ── KYC ── */}

@@ -54,16 +54,16 @@ function formatApiErrorMessage(json, fallback) {
     return `Identity verification (${level}) is required to perform this action. Please complete KYC in your dashboard settings.`;
   }
   if (json?.code === "ACTIVE_DEAL_LIMIT_REACHED") {
-    return `You have reached your active deal limit for your plan. Please upgrade your subscription to create more transactions.`;
+    return `You have reached your maximum active deal limit. Please complete pending transactions to create more.`;
   }
   if (json?.code === "ESCROW_LIMIT_EXCEEDED") {
-    return `This transaction amount exceeds your subscription plan limit. Please upgrade your subscription or complete KYC.`;
+    return `This transaction amount exceeds your allowed transaction limit. Please complete KYC verification.`;
   }
   if (json?.code === "AI_QUOTA_EXCEEDED") {
-    return `Monthly AI audit quota exceeded for your subscription plan. Please upgrade your plan to run more audits.`;
+    return `Monthly AI audit quota exceeded for this month.`;
   }
   if (json?.code === "MULTI_CURRENCY_NOT_AVAILABLE") {
-    return `Multi-currency transactions require a Gold or Diamond subscription plan.`;
+    return `Multi-currency transactions are currently restricted. Please check your verification level.`;
   }
   if (json?.requireKyc) {
     return `Identity verification (KYC) is required before you can perform this action.`;
@@ -799,53 +799,16 @@ export const users = {
     get(`/users/${id}/reviews`),
 };
 
-// ─── SUBSCRIPTIONS ───────────────────────────────────────────────
+// ─── DEVELOPER B2B API ───────────────────────────────────────────
 
-export const subscriptions = {
-  getPlans: () =>
-    get("/subscriptions/plans", false),
-
-  getCurrent: () =>
-    get("/subscriptions/current"),
-
-  getEntitlements: () =>
-    get("/subscriptions/entitlements"),
-
-  /**
-   * Initialise a Paystack payment for a subscription plan.
-   *
-   * Returns:
-   * { authorization_url, reference, planId, billingCycle, amountUsd, amountNgn }.
-   *
-   * Frontend should redirect the user to authorization_url.
-   */
-  initiatePayment: (
-    planId,
-    billingCycle
-  ) =>
-    post(
-      "/subscriptions/initiate-payment",
-      { planId, billingCycle }
-    ),
-
-  /**
-   * Verify a subscription payment reference and activate the plan.
-   * Called after Paystack redirects back with a reference.
-   */
-  verifyPayment: (reference) =>
-    post(
-      `/subscriptions/verify-payment/${encodeURIComponent(
-        reference
-      )}`
-    ),
-
-  cancel: () =>
-    post("/subscriptions/cancel"),
-
-  cancelPendingDowngrade: () =>
-    post(
-      "/subscriptions/cancel-pending-downgrade"
-    ),
+export const developer = {
+  getKeys: () => get("/developer/keys"),
+  createKey: (name, environment = "test") =>
+    post("/developer/keys", { name, environment }),
+  revokeKey: (id) => del(`/developer/keys/${id}`),
+  updateWebhook: (id, webhookUrl) =>
+    patch(`/developer/keys/${id}/webhook`, { webhookUrl }),
+  testWebhook: (id) => post(`/developer/keys/${id}/test-webhook`),
 };
 
 // ─── AI SERVICES ────────────────────────────────────────────────
