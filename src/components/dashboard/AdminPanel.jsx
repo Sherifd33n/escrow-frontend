@@ -493,14 +493,14 @@ const AdminPanel = ({ onBack, onLogout }) => {
         {/* Dispute Top Bar */}
         <header
           style={{
-            background: "linear-gradient(135deg, #0b0f19 0%, #1e1b4b 60%, #312e81 100%)",
+            background: "linear-gradient(135deg, #090d16 0%, #0f172a 55%, #1e293b 100%)",
             borderBottom: "1px solid rgba(255,255,255,0.08)",
             color: T.white,
-            padding: "0 1rem",
+            padding: "0 clamp(14px,3vw,24px)",
             position: "sticky",
             top: 0,
             zIndex: 100,
-            boxShadow: "0 4px 20px rgba(0,0,0,0.18)",
+            boxShadow: "0 4px 20px rgba(2,6,23,0.24)",
           }}
         >
           <div
@@ -1261,14 +1261,14 @@ const AdminPanel = ({ onBack, onLogout }) => {
       {/* Main Top Bar */}
       <header
         style={{
-          background: "linear-gradient(135deg, #0b0f19 0%, #1e1b4b 60%, #312e81 100%)",
+          background: "linear-gradient(135deg, #090d16 0%, #0f172a 55%, #1e293b 100%)",
           borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
           color: T.white,
-          padding: "0 1rem",
+          padding: "0 clamp(14px,3vw,24px)",
           position: "sticky",
           top: 0,
           zIndex: 100,
-          boxShadow: "0 4px 20px rgba(0,0,0,0.2)",
+          boxShadow: "0 4px 20px rgba(2, 6, 23, 0.24)",
         }}
       >
         <div
@@ -1278,7 +1278,7 @@ const AdminPanel = ({ onBack, onLogout }) => {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            height: 58,
+            height: 64,
             gap: 12,
           }}
         >
@@ -1764,11 +1764,8 @@ const AdminPanel = ({ onBack, onLogout }) => {
           ].map((c) => (
             <div
               key={c.l}
+              className="dash-kpi-card"
               style={{
-                background: T.white,
-                border: `1px solid ${T.gray100}`,
-                borderRadius: 14,
-                padding: "17px 19px",
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
@@ -1788,6 +1785,7 @@ const AdminPanel = ({ onBack, onLogout }) => {
                   {c.l}
                 </div>
                 <div
+                  className="dash-num"
                   style={{
                     fontSize: 24,
                     fontWeight: 800,
@@ -1800,16 +1798,17 @@ const AdminPanel = ({ onBack, onLogout }) => {
               </div>
               <div
                 style={{
-                  width: 42,
-                  height: 42,
-                  background: c.c + "18",
-                  borderRadius: 11,
+                  width: 44,
+                  height: 44,
+                  background: c.c + "14",
+                  border: `1px solid ${c.c}22`,
+                  borderRadius: 12,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                 }}
               >
-                <span className="msym" style={{ fontSize: 20, color: c.c }}>
+                <span className="msym" style={{ fontSize: 21, color: c.c }}>
                   {c.i}
                 </span>
               </div>
@@ -1819,23 +1818,21 @@ const AdminPanel = ({ onBack, onLogout }) => {
 
         {(tab === "overview" || tab === "transactions") && (
           <div
+            className="dash-card"
             style={{
-              background: T.white,
-              border: `1px solid ${T.gray100}`,
-              borderRadius: 16,
               overflow: "hidden",
             }}
           >
             <div
               style={{
-                padding: "16px 22px",
+                padding: "18px 24px",
                 borderBottom: `1px solid ${T.gray100}`,
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
               }}
             >
-              <div style={{ fontWeight: 700, fontSize: 15, color: T.primary }}>
+              <div style={{ fontWeight: 700, fontSize: 15.5, color: T.primary, letterSpacing: "-0.01em" }}>
                 All Platform Transactions
               </div>
             </div>

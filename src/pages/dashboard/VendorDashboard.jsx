@@ -226,7 +226,7 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
 
   return (
     <div
-      style={{ background: "#f5f3f6", minHeight: "100dvh", paddingBottom: 80 }}
+      style={{ background: "#f8fafc", minHeight: "100dvh", paddingBottom: 80 }}
     >
       {/* Overlay */}
       <div
@@ -241,9 +241,9 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            padding: "0 16px",
+            padding: "0 18px",
             height: 64,
-            borderBottom: "1px solid #c5c6cf",
+            borderBottom: "1px solid #e2e8f0",
             flexShrink: 0,
           }}
         >
@@ -260,7 +260,7 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
               src="/logo2.png"
               alt="Lumbrr"
               style={{
-                height: 36,
+                height: 34,
                 width: "auto",
                 objectFit: "contain",
                 display: "block",
@@ -269,12 +269,14 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
 
             <span
               style={{
-                fontSize: 11,
-                background: "#f0fdf4",
+                fontSize: 10.5,
+                background: "#ecfdf5",
                 color: "#006c47",
-                borderRadius: 6,
-                padding: "2px 8px",
+                border: "1px solid #a7f3d0",
+                borderRadius: 999,
+                padding: "2px 9px",
                 fontWeight: 700,
+                letterSpacing: "0.02em",
               }}
             >
               Provider
@@ -282,17 +284,27 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
           </div>
           <button
             onClick={() => setDrawer(false)}
-            style={{ background: "none", border: "none", cursor: "pointer" }}
+            style={{
+              background: "#f8fafc",
+              border: "1px solid #e2e8f0",
+              borderRadius: 8,
+              cursor: "pointer",
+              display: "flex",
+              padding: 5,
+            }}
           >
-            <span className="msym" style={{ fontSize: 24, color: "#44474e" }}>
+            <span className="msym" style={{ fontSize: 20, color: "#475569" }}>
               close
             </span>
           </button>
         </div>
         <div
           style={{
-            padding: "14px 16px",
-            borderBottom: "1px solid #e9e7eb",
+            margin: "14px 12px 6px",
+            padding: "12px 14px",
+            borderRadius: 12,
+            background: "#f8fafc",
+            border: "1px solid #e2e8f0",
             display: "flex",
             alignItems: "center",
             gap: 12,
@@ -301,31 +313,32 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
         >
           <div
             style={{
-              width: 42,
-              height: 42,
-              borderRadius: "50%",
-              background: "linear-gradient(135deg,#006c47,#005235)",
+              width: 40,
+              height: 40,
+              borderRadius: 11,
+              background: "linear-gradient(135deg,#006c47,#047857)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               fontWeight: 700,
-              fontSize: 16,
+              fontSize: 15,
               color: "#fff",
               flexShrink: 0,
+              boxShadow: "0 2px 6px rgba(0,108,71,0.22)",
             }}
           >
             {user?.name ? user.name[0].toUpperCase() : "S"}
           </div>
-          <div>
-            <div style={{ fontWeight: 700, fontSize: 14, color: "#001637" }}>
+          <div style={{ minWidth: 0 }}>
+            <div style={{ fontWeight: 700, fontSize: 13.5, color: "#0f172a", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
               {user?.name || "Service Provider"}
             </div>
-            <div style={{ fontSize: 11, color: "#006c47", fontWeight: 600 }}>
+            <div style={{ fontSize: 11.5, color: "#006c47", fontWeight: 600 }}>
               Service Provider
             </div>
           </div>
         </div>
-        <nav style={{ flex: 1, overflowY: "auto", padding: "10px 8px" }}>
+        <nav style={{ flex: 1, overflowY: "auto", padding: "8px 10px" }}>
           {VENDOR_TABS.map(([k, icon, label]) => (
             <button
               key={k}
@@ -334,23 +347,24 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
                 width: "100%",
                 display: "flex",
                 alignItems: "center",
-                gap: 12,
-                padding: "12px 14px",
+                gap: 11,
+                padding: "10px 12px",
                 borderRadius: 10,
                 border: "none",
                 cursor: "pointer",
-                background: tab === k ? "#001637" : "transparent",
-                color: tab === k ? "#fff" : "#44474e",
-                fontWeight: tab === k ? 700 : 500,
-                fontSize: 14,
-                marginBottom: 2,
-                transition: "all .15s",
+                background: tab === k ? "#006c47" : "transparent",
+                color: tab === k ? "#fff" : "#475569",
+                fontWeight: tab === k ? 600 : 500,
+                fontSize: 13.5,
+                marginBottom: 3,
+                transition: "all .15s ease",
                 textAlign: "left",
+                boxShadow: tab === k ? "0 2px 6px rgba(0,108,71,0.2)" : "none",
               }}
             >
               <span
                 className="msym"
-                style={{ fontSize: 20, color: tab === k ? "#fff" : "#75777f" }}
+                style={{ fontSize: 19, color: tab === k ? "#82f9be" : "#64748b" }}
               >
                 {icon}
               </span>
@@ -390,25 +404,24 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
         @media(max-width:400px){ .vp-balance-label{display:none!important;} }
       `}</style>
       <header
+        className="dash-header"
         style={{
-          background: "#fbf9fc",
-          borderBottom: "1px solid #c5c6cf",
           position: "sticky",
           top: 0,
           zIndex: 50,
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          padding: "0 14px",
-          height: 64,
-          gap: 8,
+          padding: "0 clamp(14px,3vw,28px)",
+          height: 66,
+          gap: 12,
         }}
       >
         <div
           style={{
             display: "flex",
             alignItems: "center",
-            gap: 8,
+            gap: 10,
             flex: 1,
             minWidth: 0,
             overflow: "hidden",
@@ -424,13 +437,13 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
               width: 38,
               height: 38,
               borderRadius: 10,
-              background: "none",
-              border: "none",
+              background: "#f8fafc",
+              border: "1px solid #e2e8f0",
               cursor: "pointer",
               flexShrink: 0,
             }}
           >
-            <span className="msym" style={{ fontSize: 24, color: "#001637" }}>
+            <span className="msym" style={{ fontSize: 22, color: "#001637" }}>
               menu
             </span>
           </button>
@@ -448,7 +461,7 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
               src="/logo2.png"
               alt="Lumbrr"
               style={{
-                height: 44,
+                height: 40,
                 width: "auto",
                 objectFit: "contain",
                 display: "block",
@@ -458,11 +471,12 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
             <span
               className="vp-role-badge"
               style={{
-                fontSize: 11,
-                background: "#f0fdf4",
+                fontSize: 10.5,
+                background: "#ecfdf5",
                 color: "#006c47",
-                borderRadius: 6,
-                padding: "2px 8px",
+                border: "1px solid #a7f3d0",
+                borderRadius: 999,
+                padding: "2px 9px",
                 fontWeight: 700,
                 flexShrink: 0,
                 whiteSpace: "nowrap",
@@ -475,8 +489,12 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
             className="dash-tabs"
             style={{
               display: "flex",
-              gap: 0,
-              marginLeft: 6,
+              gap: 4,
+              marginLeft: 10,
+              padding: "4px",
+              background: "#f1f5f9",
+              borderRadius: 11,
+              border: "1px solid #e2e8f0",
               overflow: "hidden",
             }}
           >
@@ -484,19 +502,7 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
               <button
                 key={k}
                 onClick={() => switchTab(k)}
-                style={{
-                  background: "none",
-                  border: "none",
-                  cursor: "pointer",
-                  padding: "8px 12px",
-                  fontSize: 13,
-                  fontWeight: 600,
-                  color: tab === k ? "#001637" : "#44474e",
-                  borderBottom:
-                    tab === k ? "2px solid #006c47" : "2px solid transparent",
-                  transition: "all .15s",
-                  whiteSpace: "nowrap",
-                }}
+                className={`dash-tab-btn ${tab === k ? "active-vendor" : ""}`}
               >
                 {l}
               </button>
@@ -512,11 +518,12 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
           }}
         >
           <div
+            className="dash-num"
             style={{
-              background: "#f0fdf4",
-              border: "1px solid #bbf7d0",
-              borderRadius: 9,
-              padding: "6px 10px",
+              background: "#ecfdf5",
+              border: "1px solid #a7f3d0",
+              borderRadius: 10,
+              padding: "7px 12px",
               fontSize: 13,
               fontWeight: 700,
               color: "#006c47",
@@ -532,19 +539,20 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
               display: "inline-flex",
               alignItems: "center",
               gap: 6,
-              background: "transparent",
+              background: "#fef2f2",
               color: "#dc2626",
               border: "1px solid #fecaca",
-              borderRadius: 9,
+              borderRadius: 10,
               cursor: "pointer",
               fontWeight: 600,
               fontSize: 13,
               padding: "8px 12px",
               whiteSpace: "nowrap",
               flexShrink: 0,
+              transition: "all .15s ease",
             }}
           >
-            <span className="msym" style={{ fontSize: 16 }}>
+            <span className="msym" style={{ fontSize: 17 }}>
               logout
             </span>
           </button>
@@ -553,26 +561,27 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
 
       <main
         style={{
-          maxWidth: 1100,
+          maxWidth: 1180,
           margin: "0 auto",
-          padding: "clamp(12px,3vw,24px) clamp(12px,3vw,20px)",
+          padding: "clamp(18px,3vw,28px) clamp(14px,3vw,24px)",
         }}
       >
         {/* ── OVERVIEW ── */}
         {tab === "overview" && (
           <div>
-            <div style={{ marginBottom: 20 }}>
+            <div style={{ marginBottom: 24 }}>
               <h1
                 style={{
-                  fontSize: "clamp(20px,3vw,26px)",
+                  fontSize: "clamp(22px,3vw,28px)",
                   fontWeight: 800,
-                  color: "#001637",
+                  color: "#0f172a",
+                  letterSpacing: "-0.025em",
                   marginBottom: 4,
                 }}
               >
                 Service Provider Dashboard
               </h1>
-              <p style={{ color: "#75777f", fontSize: 14 }}>
+              <p style={{ color: "#64748b", fontSize: 14 }}>
                 Manage your jobs, track earnings, and submit deliverables.
               </p>
             </div>
@@ -581,8 +590,8 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fit,minmax(160px,1fr))",
-                gap: 14,
+                gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))",
+                gap: 16,
                 marginBottom: 24,
               }}
             >
@@ -592,37 +601,34 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
                   label: "Active Jobs",
                   value: activeJobs,
                   color: "#001637",
-                  bg: "#e8f0fe",
+                  bg: "#eff6ff",
                 },
                 {
                   icon: "payments",
                   label: "Total Earned",
                   value: "$" + totalEarned.toLocaleString(),
                   color: "#006c47",
-                  bg: "#f0fdf4",
+                  bg: "#ecfdf5",
                 },
                 {
                   icon: "schedule",
                   label: "Pending Payout",
                   value: "$" + pendingPayout.toLocaleString(),
-                  color: "#001637",
-                  bg: "#e8edf5",
+                  color: "#0f172a",
+                  bg: "#f1f5f9",
                 },
                 {
                   icon: "account_balance_wallet",
                   label: "Wallet",
                   value: "$" + walletBalance.toLocaleString(),
-                  color: "#1a56a0",
-                  bg: "#e8f4fd",
+                  color: "#1d4ed8",
+                  bg: "#eff6ff",
                 },
               ].map((s) => (
                 <div
                   key={s.label}
+                  className="dash-kpi-card"
                   style={{
-                    background: "#fff",
-                    border: "1px solid #e9e7eb",
-                    borderRadius: 14,
-                    padding: "18px 16px",
                     display: "flex",
                     alignItems: "center",
                     gap: 14,
@@ -632,14 +638,15 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
                 >
                   <div
                     style={{
-                      width: 44,
-                      height: 44,
+                      width: 46,
+                      height: 46,
                       borderRadius: 12,
                       background: s.bg,
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
                       flexShrink: 0,
+                      border: `1px solid ${s.color}18`,
                     }}
                   >
                     <span
@@ -653,11 +660,11 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
                     <div
                       style={{
                         fontSize: 11,
-                        fontWeight: 600,
-                        color: "#75777f",
-                        marginBottom: 3,
+                        fontWeight: 700,
+                        color: "#64748b",
+                        marginBottom: 4,
                         textTransform: "uppercase",
-                        letterSpacing: ".04em",
+                        letterSpacing: ".05em",
                         overflow: "hidden",
                         textOverflow: "ellipsis",
                         whiteSpace: "nowrap",
@@ -666,8 +673,9 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
                       {s.label}
                     </div>
                     <div
+                      className="dash-num"
                       style={{
-                        fontSize: "clamp(16px,4vw,22px)",
+                        fontSize: "clamp(18px,4vw,24px)",
                         fontWeight: 800,
                         color: s.color,
                         overflow: "hidden",
@@ -687,11 +695,9 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
 
             {/* Active jobs quick view */}
             <div
+              className="dash-card"
               style={{
-                background: "#fff",
-                border: "1px solid #e9e7eb",
-                borderRadius: 14,
-                padding: "20px",
+                padding: "22px 24px",
               }}
             >
               <div
@@ -700,14 +706,16 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
                   justifyContent: "space-between",
                   alignItems: "center",
                   marginBottom: 16,
+                  paddingBottom: 12,
+                  borderBottom: "1px solid #f1f5f9",
                 }}
               >
-                <h2 style={{ fontSize: 16, fontWeight: 700, color: "#001637" }}>
+                <h2 style={{ fontSize: 16, fontWeight: 700, color: "#0f172a", letterSpacing: "-0.01em" }}>
                   Active Jobs
                 </h2>
                 <Btn
                   variant="ghost"
-                  style={{ fontSize: 13, color: "#006c47" }}
+                  style={{ fontSize: 13, color: "#006c47", fontWeight: 600 }}
                   onClick={() => switchTab("jobs")}
                 >
                   View all →
@@ -722,24 +730,27 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
                     <div
                       style={{
                         textAlign: "center",
-                        padding: "24px 0",
-                        color: "#75777f",
-                        fontSize: 13,
+                        padding: "32px 0",
+                        color: "#64748b",
+                        fontSize: 13.5,
                       }}
                     >
                       No active jobs.
                     </div>
                   );
                 }
-                return activeJobs.slice(0, 4).map((job) => (
+                return activeJobs.slice(0, 4).map((job, idx) => (
                   <div
                     key={job.id}
+                    className="dash-row"
                     style={{
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "space-between",
-                      padding: "12px 0",
-                      borderBottom: "1px solid #f0f0f0",
+                      padding: "13px 10px",
+                      margin: "0 -10px",
+                      borderRadius: 10,
+                      borderBottom: idx < Math.min(activeJobs.length, 4) - 1 ? "1px solid #f1f5f9" : "none",
                       cursor: "pointer",
                     }}
                     onClick={() => switchTab("jobs")}
@@ -749,21 +760,23 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
                         style={{
                           fontWeight: 600,
                           fontSize: 14,
-                          color: "#001637",
+                          color: "#0f172a",
                         }}
                       >
                         {job.title}
                       </div>
-                      <div style={{ fontSize: 12, color: "#75777f" }}>
+                      <div style={{ fontSize: 12.5, color: "#64748b", marginTop: 2 }}>
                         {job.other} · {job.date}
                       </div>
                     </div>
                     <div style={{ textAlign: "right" }}>
                       <div
+                        className="dash-num"
                         style={{
                           fontWeight: 700,
-                          fontSize: 14,
-                          color: "#001637",
+                          fontSize: 14.5,
+                          color: "#0f172a",
+                          marginBottom: 4,
                         }}
                       >
                         ${job.amount.toLocaleString()}
@@ -823,9 +836,9 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
                     <div
                       style={{
                         display: "flex",
-                        gap: 6,
+                        gap: 8,
                         flexWrap: "wrap",
-                        marginBottom: 16,
+                        marginBottom: 18,
                       }}
                     >
                       {[
@@ -862,29 +875,32 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
                               setJobPage(1);
                             }}
                             style={{
-                              padding: "6px 12px",
-                              borderRadius: 20,
-                              border: `1.5px solid ${active ? "#006c47" : "#e9e7eb"}`,
-                              background: active ? "#e8f5e9" : "#fff",
-                              color: active ? "#006c47" : "#44474e",
-                              fontWeight: active ? 700 : 500,
+                              padding: "7px 14px",
+                              borderRadius: 999,
+                              border: `1.5px solid ${active ? "#006c47" : "#e2e8f0"}`,
+                              background: active ? "#006c47" : "#ffffff",
+                              color: active ? "#fff" : "#475569",
+                              fontWeight: active ? 600 : 500,
                               fontSize: 12.5,
                               cursor: "pointer",
                               display: "inline-flex",
                               alignItems: "center",
                               gap: 6,
-                              transition: "all .15s",
+                              transition: "all .15s ease",
+                              boxShadow: active
+                                ? "0 2px 6px rgba(0,108,71,0.2)"
+                                : "0 1px 2px rgba(15,23,42,0.03)",
                             }}
                           >
                             {f}
                             <span
                               style={{
-                                background: active ? "#006c47" : "#f0f2f5",
-                                color: active ? "#fff" : "#75777f",
+                                background: active ? "rgba(255,255,255,0.25)" : "#f1f5f9",
+                                color: active ? "#fff" : "#64748b",
                                 fontSize: 11,
                                 fontWeight: 700,
-                                borderRadius: 10,
-                                padding: "1px 6px",
+                                borderRadius: 999,
+                                padding: "1px 7px",
                               }}
                             >
                               {count}
@@ -897,12 +913,11 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
 
                   {filteredJobs.length === 0 ? (
                     <div
+                      className="dash-card"
                       style={{
                         textAlign: "center",
                         padding: 48,
-                        color: "#75777f",
-                        background: "#fff",
-                        borderRadius: 14,
+                        color: "#64748b",
                       }}
                     >
                       {jobs.length === 0
@@ -913,11 +928,10 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
                     paginatedJobs.map((job) => (
               <div
                 key={job.id}
+                className="dash-card"
                 style={{
-                  background: "#fff",
-                  border: `1.5px solid ${detail?.id === job.id ? "#006c47" : "#e9e7eb"}`,
-                  borderRadius: 14,
-                  padding: "16px 18px",
+                  border: `1.5px solid ${detail?.id === job.id ? "#006c47" : "#e2e8f0"}`,
+                  padding: "18px 20px",
                   marginBottom: 12,
                   cursor: "pointer",
                   transition: "border .2s",

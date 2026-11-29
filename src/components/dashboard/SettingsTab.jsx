@@ -40,6 +40,8 @@ const SettingsTab = ({ user, onUserUpdate, onLogout }) => {
   // Sessions state
   const [sessions, setSessions] = useState([]);
   const [sessionsLd, setSessionsLd] = useState(false);
+  const [sessionPage, setSessionPage] = useState(1);
+  const SESSIONS_PER_PAGE = 5;
 
   // Reviews state
   const [reviewsData, setReviewsData] = useState(null);
@@ -685,125 +687,267 @@ const SettingsTab = ({ user, onUserUpdate, onLogout }) => {
             </div>
             {/* Login Activity */}
             <div
+              className="dash-card"
               style={{
-                background: T.white,
-                border: `1px solid ${T.gray100}`,
-                borderRadius: 14,
-                padding: "clamp(14px,2.5vw,22px)",
+                padding: "clamp(16px,2.5vw,22px)",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
               }}
             >
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 8,
-                  marginBottom: 14,
-                }}
-              >
-                <span
-                  className="msym"
-                  style={{ fontSize: 22, color: T.primary }}
-                >
-                  devices
-                </span>
+              <div>
                 <div
-                  style={{ fontWeight: 700, fontSize: 15, color: T.primary }}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: 8,
+                    marginBottom: 14,
+                    paddingBottom: 12,
+                    borderBottom: `1px solid ${T.gray100}`,
+                  }}
                 >
-                  Login Activity
-                </div>
-              </div>
-              <div
-                style={{ display: "flex", flexDirection: "column", gap: 12 }}
-              >
-                {sessionsLd ? (
-                  <div
-                    style={{
-                      textAlign: "center",
-                      padding: 10,
-                      color: T.gray500,
-                    }}
-                  >
-                    <Spin /> Loading sessions...
-                  </div>
-                ) : sessions.length === 0 ? (
-                  <div
-                    style={{
-                      textAlign: "center",
-                      padding: 10,
-                      color: T.gray500,
-                    }}
-                  >
-                    No active sessions
-                  </div>
-                ) : (
-                  sessions.map((s, i) => (
+                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <span
+                      className="msym"
+                      style={{ fontSize: 21, color: T.primary }}
+                    >
+                      devices
+                    </span>
                     <div
-                      key={s.id}
+                      style={{ fontWeight: 700, fontSize: 15, color: T.primary }}
+                    >
+                      Login Activity
+                    </div>
+                  </div>
+                  {sessions.length > 0 && (
+                    <span
                       style={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                        paddingBottom: i < sessions.length - 1 ? 12 : 0,
-                        borderBottom:
-                          i < sessions.length - 1
-                            ? `1px solid ${T.gray100}`
-                            : "",
+                        fontSize: 11.5,
+                        fontWeight: 600,
+                        color: T.gray500,
+                        background: T.offWhite,
+                        border: `1px solid ${T.gray100}`,
+                        padding: "2px 9px",
+                        borderRadius: 999,
                       }}
                     >
-                      <div>
-                        <div
-                          style={{
-                            fontSize: 13,
-                            fontWeight: 600,
-                            color: T.primary,
-                          }}
-                        >
-                          {s.device} &middot; {s.location}
-                        </div>
-                        <div
-                          style={{
-                            fontSize: 11.5,
-                            color: T.gray400,
-                            marginTop: 2,
-                          }}
-                        >
-                          {s.active
-                            ? "Current session"
-                            : new Date(s.last_active).toLocaleString()}
-                        </div>
-                      </div>
-                      {s.active ? (
-                        <span
-                          style={{
-                            fontSize: 11,
-                            fontWeight: 700,
-                            color: T.green,
-                            background: T.greenLt,
-                            padding: "3px 9px",
-                            borderRadius: 20,
-                          }}
-                        >
-                          Active
-                        </span>
-                      ) : (
-                        <button
-                          onClick={() => handleRevokeSession(s.id)}
-                          style={{
-                            fontSize: 12.5,
-                            fontWeight: 700,
-                            color: T.red,
-                            background: "none",
-                            border: "none",
-                            cursor: "pointer",
-                            padding: 0,
-                          }}
-                        >
-                          Revoke
-                        </button>
-                      )}
+                      {sessions.length} session{sessions.length === 1 ? "" : "s"}
+                    </span>
+                  )}
+                </div>
+                <div
+                  style={{ display: "flex", flexDirection: "column", gap: 10 }}
+                >
+                  {sessionsLd ? (
+                    <div
+                      style={{
+                        textAlign: "center",
+                        padding: 16,
+                        color: T.gray500,
+                      }}
+                    >
+                      <Spin /> Loading sessions...
                     </div>
-                  ))
-                )}
+                  ) : sessions.length === 0 ? (
+                    <div
+                      style={{
+                        textAlign: "center",
+                        padding: 16,
+                        color: T.gray500,
+                        fontSize: 13.5,
+                      }}
+                    >
+                      No active sessions
+                    </div>
+                  ) : (
+                    (() => {
+                      const totalSessionPages = Math.max(
+                        1,
+                        Math.ceil(sessions.length / SESSIONS_PER_PAGE),
+                      );
+                      const currentSessionPage = Math.min(
+                        sessionPage,
+                        totalSessionPages,
+                      );
+                      const startIdx =
+                        (currentSessionPage - 1) * SESSIONS_PER_PAGE;
+                      const paginatedSessions = sessions.slice(
+                        startIdx,
+                        startIdx + SESSIONS_PER_PAGE,
+                      );
+
+                      return (
+                        <>
+                          {paginatedSessions.map((s, i) => (
+                            <div
+                              key={s.id}
+                              style={{
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "space-between",
+                                gap: 10,
+                                paddingBottom:
+                                  i < paginatedSessions.length - 1 ? 10 : 0,
+                                borderBottom:
+                                  i < paginatedSessions.length - 1
+                                    ? `1px solid ${T.gray100}`
+                                    : "none",
+                              }}
+                            >
+                              <div style={{ minWidth: 0 }}>
+                                <div
+                                  style={{
+                                    fontSize: 13,
+                                    fontWeight: 600,
+                                    color: T.primary,
+                                    overflow: "hidden",
+                                    textOverflow: "ellipsis",
+                                    whiteSpace: "nowrap",
+                                  }}
+                                >
+                                  {s.device} &middot; {s.location}
+                                </div>
+                                <div
+                                  style={{
+                                    fontSize: 11.5,
+                                    color: T.gray400,
+                                    marginTop: 2,
+                                  }}
+                                >
+                                  {s.active
+                                    ? "Current session"
+                                    : new Date(s.last_active).toLocaleString()}
+                                </div>
+                              </div>
+                              {s.active ? (
+                                <span
+                                  style={{
+                                    fontSize: 11,
+                                    fontWeight: 700,
+                                    color: T.green,
+                                    background: T.greenLt,
+                                    border: `1px solid ${T.green}22`,
+                                    padding: "3px 10px",
+                                    borderRadius: 999,
+                                    flexShrink: 0,
+                                  }}
+                                >
+                                  Active
+                                </span>
+                              ) : (
+                                <button
+                                  onClick={() => handleRevokeSession(s.id)}
+                                  style={{
+                                    fontSize: 12,
+                                    fontWeight: 600,
+                                    color: T.red,
+                                    background: "#fef2f2",
+                                    border: "1px solid #fecaca",
+                                    borderRadius: 8,
+                                    cursor: "pointer",
+                                    padding: "4px 10px",
+                                    flexShrink: 0,
+                                    transition: "all .15s ease",
+                                  }}
+                                >
+                                  Revoke
+                                </button>
+                              )}
+                            </div>
+                          ))}
+
+                          {totalSessionPages > 1 && (
+                            <div
+                              style={{
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "space-between",
+                                marginTop: 12,
+                                paddingTop: 12,
+                                borderTop: `1px solid ${T.gray100}`,
+                                gap: 8,
+                              }}
+                            >
+                              <span
+                                className="dash-num"
+                                style={{
+                                  fontSize: 12,
+                                  color: T.gray500,
+                                  fontWeight: 500,
+                                }}
+                              >
+                                Page {currentSessionPage} of {totalSessionPages}
+                              </span>
+                              <div style={{ display: "flex", gap: 6 }}>
+                                <button
+                                  type="button"
+                                  disabled={currentSessionPage <= 1}
+                                  onClick={() =>
+                                    setSessionPage((p) => Math.max(1, p - 1))
+                                  }
+                                  style={{
+                                    padding: "5px 11px",
+                                    borderRadius: 8,
+                                    border: `1px solid ${T.gray100}`,
+                                    background:
+                                      currentSessionPage <= 1
+                                        ? T.offWhite
+                                        : T.white,
+                                    color:
+                                      currentSessionPage <= 1
+                                        ? T.gray400
+                                        : T.primary,
+                                    fontSize: 12,
+                                    fontWeight: 600,
+                                    cursor:
+                                      currentSessionPage <= 1
+                                        ? "not-allowed"
+                                        : "pointer",
+                                  }}
+                                >
+                                  Previous
+                                </button>
+                                <button
+                                  type="button"
+                                  disabled={
+                                    currentSessionPage >= totalSessionPages
+                                  }
+                                  onClick={() =>
+                                    setSessionPage((p) =>
+                                      Math.min(totalSessionPages, p + 1),
+                                    )
+                                  }
+                                  style={{
+                                    padding: "5px 11px",
+                                    borderRadius: 8,
+                                    border: `1px solid ${T.gray100}`,
+                                    background:
+                                      currentSessionPage >= totalSessionPages
+                                        ? T.offWhite
+                                        : T.white,
+                                    color:
+                                      currentSessionPage >= totalSessionPages
+                                        ? T.gray400
+                                        : T.primary,
+                                    fontSize: 12,
+                                    fontWeight: 600,
+                                    cursor:
+                                      currentSessionPage >= totalSessionPages
+                                        ? "not-allowed"
+                                        : "pointer",
+                                  }}
+                                >
+                                  Next
+                                </button>
+                              </div>
+                            </div>
+                          )}
+                        </>
+                      );
+                    })()
+                  )}
+                </div>
               </div>
             </div>
           </div>

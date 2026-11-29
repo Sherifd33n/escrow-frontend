@@ -5,19 +5,20 @@ import { SCFG } from "../../data/constants";
 export const Btn = ({ children, variant="primary", onClick, style, className="", disabled, type="button" }) => {
   const base = {
     display:"inline-flex", alignItems:"center", justifyContent:"center", gap:8,
-    border:"none", borderRadius:8, cursor:disabled?"not-allowed":"pointer",
-    fontWeight:700, fontSize:15, padding:"11px 24px",
-    opacity:disabled?.55:1, whiteSpace:"nowrap", transition:"all .18s"
+    border:"none", borderRadius:10, cursor:disabled?"not-allowed":"pointer",
+    fontWeight:600, fontSize:14, padding:"10px 20px",
+    opacity:disabled?.55:1, whiteSpace:"nowrap", transition:"all .18s ease",
+    letterSpacing:"-0.01em"
   };
   const v = {
-    primary:  { background:T.primary,  color:T.white },
-    accent:   { background:T.accent,   color:T.white },
-    outline:  { background:"transparent", color:T.primary, border:`2px solid ${T.primary}` },
-    outlineW: { background:"transparent", color:T.white,   border:"2px solid rgba(255,255,255,.5)" },
-    green:    { background:T.green,    color:T.white },
-    ghost:    { background:"transparent", color:T.gray600, padding:"9px 16px" },
+    primary:  { background:T.primary,  color:T.white, boxShadow:"0 1px 2px rgba(0,22,55,.12)" },
+    accent:   { background:T.accent,   color:T.white, boxShadow:"0 1px 2px rgba(0,108,71,.14)" },
+    outline:  { background:"transparent", color:T.primary, border:`1.5px solid ${T.primary}` },
+    outlineW: { background:"transparent", color:T.white,   border:"1.5px solid rgba(255,255,255,.5)" },
+    green:    { background:T.green,    color:T.white, boxShadow:"0 1px 2px rgba(0,108,71,.14)" },
+    ghost:    { background:"transparent", color:T.gray600, padding:"8px 14px" },
     purple:   { background:T.purple,   color:T.white },
-    red:      { background:T.red,      color:T.white },
+    red:      { background:T.red,      color:T.white, boxShadow:"0 1px 2px rgba(220,38,38,.14)" },
     teal:     { background:T.teal,     color:T.white },
     dark:     { background:T.primaryDk,color:T.white },
   };
@@ -36,10 +37,10 @@ export const Btn = ({ children, variant="primary", onClick, style, className="",
 
 export const Badge = ({ children, color=T.primary, sz="sm" }) => (
   <span style={{
-    display:"inline-block", background:color+"18", color,
-    fontWeight:700, fontSize:sz==="sm"?11:13,
-    padding:sz==="sm"?"3px 11px":"5px 14px",
-    borderRadius:20, border:`1px solid ${color}25`, letterSpacing:".02em"
+    display:"inline-flex", alignItems:"center", background:color+"14", color,
+    fontWeight:600, fontSize:sz==="sm"?11.5:13,
+    padding:sz==="sm"?"3px 10px":"5px 13px",
+    borderRadius:999, border:`1px solid ${color}24`, letterSpacing:".01em"
   }}>
     {children}
   </span>
@@ -86,11 +87,12 @@ export const StatusBadge = ({ status }) => {
   const c = SCFG[status] || SCFG.pending;
   return (
     <span style={{
-      display:"inline-flex", alignItems:"center", gap:5,
-      background:c.bg, borderRadius:20, padding:"3px 10px",
-      fontSize:11, fontWeight:700, color:c.dot
+      display:"inline-flex", alignItems:"center", gap:6,
+      background:c.bg, borderRadius:999, padding:"4px 11px",
+      fontSize:11.5, fontWeight:600, color:c.dot,
+      border:`1px solid ${c.dot}22`, whiteSpace:"nowrap"
     }}>
-      <span style={{ width:6, height:6, borderRadius:"50%", background:c.dot, display:"inline-block" }}/>
+      <span style={{ width:6, height:6, borderRadius:"50%", background:c.dot, display:"inline-block", flexShrink:0 }}/>
       {c.label}
     </span>
   );

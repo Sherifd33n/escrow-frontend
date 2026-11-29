@@ -342,7 +342,7 @@ export default function ClientDashboard({
 
   return (
     <div
-      style={{ background: "#f5f3f6", minHeight: "100dvh", paddingBottom: 80 }}
+      style={{ background: "#f8fafc", minHeight: "100dvh", paddingBottom: 80 }}
     >
       {/* Overlay */}
       <div
@@ -357,9 +357,9 @@ export default function ClientDashboard({
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            padding: "0 16px",
+            padding: "0 18px",
             height: 64,
-            borderBottom: "1px solid #c5c6cf",
+            borderBottom: "1px solid #e2e8f0",
             flexShrink: 0,
           }}
         >
@@ -376,7 +376,7 @@ export default function ClientDashboard({
               src="/logo2.png"
               alt="Lumbrr"
               style={{
-                height: 36,
+                height: 34,
                 width: "auto",
                 objectFit: "contain",
                 display: "block",
@@ -384,12 +384,14 @@ export default function ClientDashboard({
             />
             <span
               style={{
-                fontSize: 11,
-                background: "#e8f4fd",
-                color: "#1a56a0",
-                borderRadius: 6,
-                padding: "2px 8px",
-                fontWeight: 600,
+                fontSize: 10.5,
+                background: "#eff6ff",
+                color: "#1d4ed8",
+                border: "1px solid #bfdbfe",
+                borderRadius: 999,
+                padding: "2px 9px",
+                fontWeight: 700,
+                letterSpacing: "0.02em",
               }}
             >
               Client
@@ -398,22 +400,26 @@ export default function ClientDashboard({
           <button
             onClick={() => setDrawer(false)}
             style={{
-              background: "none",
-              border: "none",
+              background: "#f8fafc",
+              border: "1px solid #e2e8f0",
+              borderRadius: 8,
               cursor: "pointer",
               display: "flex",
-              padding: 4,
+              padding: 5,
             }}
           >
-            <span className="msym" style={{ fontSize: 24, color: "#44474e" }}>
+            <span className="msym" style={{ fontSize: 20, color: "#475569" }}>
               close
             </span>
           </button>
         </div>
         <div
           style={{
-            padding: "14px 16px",
-            borderBottom: "1px solid #e9e7eb",
+            margin: "14px 12px 6px",
+            padding: "12px 14px",
+            borderRadius: 12,
+            background: "#f8fafc",
+            border: "1px solid #e2e8f0",
             display: "flex",
             alignItems: "center",
             gap: 12,
@@ -422,31 +428,32 @@ export default function ClientDashboard({
         >
           <div
             style={{
-              width: 42,
-              height: 42,
-              borderRadius: "50%",
-              background: "#001637",
+              width: 40,
+              height: 40,
+              borderRadius: 11,
+              background: "linear-gradient(135deg, #001637, #172b4d)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               fontWeight: 700,
-              fontSize: 16,
+              fontSize: 15,
               color: "#fff",
               flexShrink: 0,
+              boxShadow: "0 2px 6px rgba(0,22,55,0.18)",
             }}
           >
             {user?.name ? user.name[0].toUpperCase() : "C"}
           </div>
-          <div>
-            <div style={{ fontWeight: 700, fontSize: 14, color: "#001637" }}>
+          <div style={{ minWidth: 0 }}>
+            <div style={{ fontWeight: 700, fontSize: 13.5, color: "#0f172a", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
               {user?.name || "Client"}
             </div>
-            <div style={{ fontSize: 11, color: "#006c47", fontWeight: 600 }}>
+            <div style={{ fontSize: 11.5, color: "#006c47", fontWeight: 600 }}>
               Client Account
             </div>
           </div>
         </div>
-        <nav style={{ flex: 1, overflowY: "auto", padding: "10px 8px" }}>
+        <nav style={{ flex: 1, overflowY: "auto", padding: "8px 10px" }}>
           {TABS.map(([k, icon, label]) => (
             <button
               key={k}
@@ -455,23 +462,24 @@ export default function ClientDashboard({
                 width: "100%",
                 display: "flex",
                 alignItems: "center",
-                gap: 12,
-                padding: "12px 14px",
+                gap: 11,
+                padding: "10px 12px",
                 borderRadius: 10,
                 border: "none",
                 cursor: "pointer",
                 background: tab === k ? "#001637" : "transparent",
-                color: tab === k ? "#fff" : "#44474e",
-                fontWeight: tab === k ? 700 : 500,
-                fontSize: 14,
-                marginBottom: 2,
-                transition: "all .15s",
+                color: tab === k ? "#fff" : "#475569",
+                fontWeight: tab === k ? 600 : 500,
+                fontSize: 13.5,
+                marginBottom: 3,
+                transition: "all .15s ease",
                 textAlign: "left",
+                boxShadow: tab === k ? "0 2px 6px rgba(0,22,55,0.16)" : "none",
               }}
             >
               <span
                 className="msym"
-                style={{ fontSize: 20, color: tab === k ? "#fff" : "#75777f" }}
+                style={{ fontSize: 19, color: tab === k ? "#82f9be" : "#64748b" }}
               >
                 {icon}
               </span>
@@ -482,8 +490,8 @@ export default function ClientDashboard({
                     marginLeft: "auto",
                     background: "#ef4444",
                     color: "#fff",
-                    borderRadius: 10,
-                    fontSize: 10,
+                    borderRadius: 999,
+                    fontSize: 10.5,
                     fontWeight: 700,
                     padding: "2px 7px",
                   }}
@@ -528,25 +536,24 @@ export default function ClientDashboard({
 
       {/* Top Bar */}
       <header
+        className="dash-header"
         style={{
-          background: "#fbf9fc",
-          borderBottom: "1px solid #c5c6cf",
           position: "sticky",
           top: 0,
           zIndex: 50,
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          padding: "0 14px",
-          height: 64,
-          gap: 8,
+          padding: "0 clamp(14px,3vw,28px)",
+          height: 66,
+          gap: 12,
         }}
       >
         <div
           style={{
             display: "flex",
             alignItems: "center",
-            gap: 8,
+            gap: 10,
             flex: 1,
             minWidth: 0,
           }}
@@ -561,14 +568,14 @@ export default function ClientDashboard({
               width: 38,
               height: 38,
               borderRadius: 10,
-              background: "none",
-              border: "none",
+              background: "#f8fafc",
+              border: "1px solid #e2e8f0",
               cursor: "pointer",
               color: "#001637",
               flexShrink: 0,
             }}
           >
-            <span className="msym" style={{ fontSize: 24 }}>
+            <span className="msym" style={{ fontSize: 22 }}>
               {drawer ? "close" : "menu"}
             </span>
           </button>
@@ -586,7 +593,7 @@ export default function ClientDashboard({
               src="/logo2.png"
               alt="Lumbrr"
               style={{
-                height: 44,
+                height: 40,
                 width: "auto",
                 objectFit: "contain",
                 display: "block",
@@ -597,8 +604,12 @@ export default function ClientDashboard({
             className="dash-tabs"
             style={{
               display: "flex",
-              gap: 0,
-              marginLeft: 6,
+              gap: 4,
+              marginLeft: 12,
+              padding: "4px",
+              background: "#f1f5f9",
+              borderRadius: 11,
+              border: "1px solid #e2e8f0",
               overflow: "hidden",
             }}
           >
@@ -606,19 +617,7 @@ export default function ClientDashboard({
               <button
                 key={k}
                 onClick={() => switchTab(k)}
-                style={{
-                  background: "none",
-                  border: "none",
-                  cursor: "pointer",
-                  padding: "8px 12px",
-                  fontSize: 13,
-                  fontWeight: 600,
-                  color: tab === k ? "#001637" : "#44474e",
-                  borderBottom:
-                    tab === k ? "2px solid #001637" : "2px solid transparent",
-                  transition: "all .15s",
-                  whiteSpace: "nowrap",
-                }}
+                className={`dash-tab-btn ${tab === k ? "active" : ""}`}
               >
                 {l}
               </button>
@@ -639,18 +638,20 @@ export default function ClientDashboard({
               display: "inline-flex",
               alignItems: "center",
               gap: 6,
-              background: "transparent",
-              color: "#001637",
-              border: "1px solid #c5c6cf",
-              borderRadius: 9,
+              background: "#ffffff",
+              color: "#0f172a",
+              border: "1px solid #cbd5e1",
+              borderRadius: 10,
               cursor: "pointer",
               fontWeight: 600,
               fontSize: 13,
-              padding: "8px 12px",
+              padding: "8px 13px",
               whiteSpace: "nowrap",
+              transition: "all .15s ease",
+              boxShadow: "0 1px 2px rgba(15,23,42,.04)",
             }}
           >
-            <span className="msym" style={{ fontSize: 16 }}>
+            <span className="msym" style={{ fontSize: 17, color: "#475569" }}>
               storefront
             </span>
             <span style={{ display: "none" }} id="svc-lbl">
@@ -663,18 +664,19 @@ export default function ClientDashboard({
               display: "inline-flex",
               alignItems: "center",
               gap: 6,
-              background: "transparent",
+              background: "#fef2f2",
               color: "#dc2626",
               border: "1px solid #fecaca",
-              borderRadius: 9,
+              borderRadius: 10,
               cursor: "pointer",
               fontWeight: 600,
               fontSize: 13,
-              padding: "8px 12px",
+              padding: "8px 13px",
               whiteSpace: "nowrap",
+              transition: "all .15s ease",
             }}
           >
-            <span className="msym" style={{ fontSize: 16 }}>
+            <span className="msym" style={{ fontSize: 17 }}>
               logout
             </span>
             <span style={{ display: "none" }} className="desk-only">
@@ -683,6 +685,7 @@ export default function ClientDashboard({
           </button>
           <button
             onClick={() => setShowNew(true)}
+            className="btn-accent"
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -690,12 +693,14 @@ export default function ClientDashboard({
               background: "#006c47",
               color: "#fff",
               border: "none",
-              borderRadius: 9,
+              borderRadius: 10,
               cursor: "pointer",
-              fontWeight: 700,
+              fontWeight: 600,
               fontSize: 13,
-              padding: "9px 13px",
+              padding: "9px 15px",
               whiteSpace: "nowrap",
+              boxShadow: "0 2px 6px rgba(0,108,71,0.22)",
+              transition: "all .15s ease",
             }}
           >
             <span className="msym" style={{ fontSize: 18 }}>
@@ -710,26 +715,27 @@ export default function ClientDashboard({
 
       <main
         style={{
-          maxWidth: 1200,
+          maxWidth: 1220,
           margin: "0 auto",
-          padding: "clamp(12px,3vw,24px) clamp(12px,3vw,20px)",
+          padding: "clamp(18px,3vw,28px) clamp(14px,3vw,24px)",
         }}
       >
         {/* ── OVERVIEW ── */}
         {tab === "overview" && (
           <div>
-            <div style={{ marginBottom: 20 }}>
+            <div style={{ marginBottom: 24 }}>
               <h1
                 style={{
-                  fontSize: "clamp(20px,3vw,26px)",
+                  fontSize: "clamp(22px,3vw,28px)",
                   fontWeight: 800,
-                  color: "#001637",
+                  color: "#0f172a",
+                  letterSpacing: "-0.025em",
                   marginBottom: 4,
                 }}
               >
                 Welcome back, {user?.name?.split(" ")[0] || "Client"}
               </h1>
-              <p style={{ color: "#75777f", fontSize: 14 }}>
+              <p style={{ color: "#64748b", fontSize: 14 }}>
                 Here's a summary of your escrow activity.
               </p>
             </div>
@@ -737,8 +743,8 @@ export default function ClientDashboard({
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fit,minmax(160px,1fr))",
-                gap: 14,
+                gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))",
+                gap: 16,
                 marginBottom: 24,
               }}
             >
@@ -748,21 +754,21 @@ export default function ClientDashboard({
                   label: "Active Deals",
                   value: activeCount,
                   color: "#001637",
-                  bg: "#e8f0fe",
+                  bg: "#eff6ff",
                 },
                 {
                   icon: "payments",
                   label: "Total In Escrow",
                   value: "$" + totalValue.toLocaleString(),
                   color: "#006c47",
-                  bg: "#f0fdf4",
+                  bg: "#ecfdf5",
                 },
                 {
                   icon: "account_balance_wallet",
                   label: "Wallet Balance",
                   value: "$" + walletBalance.toLocaleString(),
-                  color: "#1a56a0",
-                  bg: "#e8f4fd",
+                  color: "#1d4ed8",
+                  bg: "#eff6ff",
                 },
                 {
                   icon: "receipt_long",
@@ -774,11 +780,8 @@ export default function ClientDashboard({
               ].map((s) => (
                 <div
                   key={s.label}
+                  className="dash-kpi-card"
                   style={{
-                    background: "#fff",
-                    border: "1px solid #e9e7eb",
-                    borderRadius: 14,
-                    padding: "18px 16px",
                     display: "flex",
                     alignItems: "center",
                     gap: 14,
@@ -788,14 +791,15 @@ export default function ClientDashboard({
                 >
                   <div
                     style={{
-                      width: 44,
-                      height: 44,
+                      width: 46,
+                      height: 46,
                       borderRadius: 12,
                       background: s.bg,
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
                       flexShrink: 0,
+                      border: `1px solid ${s.color}18`,
                     }}
                   >
                     <span
@@ -809,11 +813,11 @@ export default function ClientDashboard({
                     <div
                       style={{
                         fontSize: 11,
-                        fontWeight: 600,
-                        color: "#75777f",
-                        marginBottom: 3,
+                        fontWeight: 700,
+                        color: "#64748b",
+                        marginBottom: 4,
                         textTransform: "uppercase",
-                        letterSpacing: ".04em",
+                        letterSpacing: ".05em",
                         overflow: "hidden",
                         textOverflow: "ellipsis",
                         whiteSpace: "nowrap",
@@ -822,8 +826,9 @@ export default function ClientDashboard({
                       {s.label}
                     </div>
                     <div
+                      className="dash-num"
                       style={{
-                        fontSize: "clamp(16px,4vw,22px)",
+                        fontSize: "clamp(18px,4vw,24px)",
                         fontWeight: 800,
                         color: s.color,
                         overflow: "hidden",
@@ -843,11 +848,9 @@ export default function ClientDashboard({
 
             {/* Recent Transactions */}
             <div
+              className="dash-card"
               style={{
-                background: "#fff",
-                border: "1px solid #e9e7eb",
-                borderRadius: 14,
-                padding: "20px",
+                padding: "22px 24px",
               }}
             >
               <div
@@ -856,14 +859,16 @@ export default function ClientDashboard({
                   justifyContent: "space-between",
                   alignItems: "center",
                   marginBottom: 16,
+                  paddingBottom: 12,
+                  borderBottom: "1px solid #f1f5f9",
                 }}
               >
-                <h2 style={{ fontSize: 16, fontWeight: 700, color: "#001637" }}>
+                <h2 style={{ fontSize: 16, fontWeight: 700, color: "#0f172a", letterSpacing: "-0.01em" }}>
                   Recent Transactions
                 </h2>
                 <Btn
                   variant="ghost"
-                  style={{ fontSize: 13, color: "#006c47" }}
+                  style={{ fontSize: 13, color: "#006c47", fontWeight: 600 }}
                   onClick={() => switchTab("transactions")}
                 >
                   View all →
@@ -873,17 +878,18 @@ export default function ClientDashboard({
                 <div
                   style={{
                     textAlign: "center",
-                    padding: "24px 0",
-                    color: "#75777f",
-                    fontSize: 13,
+                    padding: "32px 0",
+                    color: "#64748b",
+                    fontSize: 13.5,
                   }}
                 >
                   No recent transactions.
                 </div>
               ) : (
-                txs.slice(0, 4).map((tx) => (
+                txs.slice(0, 4).map((tx, idx) => (
                   <div
                     key={tx.id}
+                    className="dash-row"
                     onClick={() => {
                       setDetail(tx);
                       switchTab("transactions");
@@ -892,8 +898,10 @@ export default function ClientDashboard({
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "space-between",
-                      padding: "12px 0",
-                      borderBottom: "1px solid #f0f0f0",
+                      padding: "13px 10px",
+                      margin: "0 -10px",
+                      borderRadius: 10,
+                      borderBottom: idx < Math.min(txs.length, 4) - 1 ? "1px solid #f1f5f9" : "none",
                       cursor: "pointer",
                     }}
                   >
@@ -902,20 +910,21 @@ export default function ClientDashboard({
                     >
                       <div
                         style={{
-                          width: 36,
-                          height: 36,
+                          width: 38,
+                          height: 38,
                           borderRadius: 10,
                           background:
-                            CATS.find((c) => c.id === tx.cat)?.color + "20",
+                            CATS.find((c) => c.id === tx.cat)?.color + "18",
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
+                          flexShrink: 0,
                         }}
                       >
                         <span
                           className="msym"
                           style={{
-                            fontSize: 18,
+                            fontSize: 19,
                             color: CATS.find((c) => c.id === tx.cat)?.color,
                           }}
                         >
@@ -935,22 +944,24 @@ export default function ClientDashboard({
                           style={{
                             fontWeight: 600,
                             fontSize: 14,
-                            color: "#001637",
+                            color: "#0f172a",
                           }}
                         >
                           {tx.title}
                         </div>
-                        <div style={{ fontSize: 12, color: "#75777f" }}>
+                        <div style={{ fontSize: 12.5, color: "#64748b", marginTop: 2 }}>
                           {tx.other} · {tx.date}
                         </div>
                       </div>
                     </div>
                     <div style={{ textAlign: "right" }}>
                       <div
+                        className="dash-num"
                         style={{
                           fontWeight: 700,
-                          fontSize: 14,
-                          color: "#001637",
+                          fontSize: 14.5,
+                          color: "#0f172a",
+                          marginBottom: 4,
                         }}
                       >
                         ${tx.amount.toLocaleString()}
@@ -1083,9 +1094,9 @@ export default function ClientDashboard({
                     <div
                       style={{
                         display: "flex",
-                        gap: 6,
+                        gap: 8,
                         flexWrap: "wrap",
-                        marginBottom: 16,
+                        marginBottom: 18,
                       }}
                     >
                       {["All", "Active", "Completed", "Disputed", "Revision"].map(
@@ -1113,19 +1124,22 @@ export default function ClientDashboard({
                               }}
                               style={{
                                 fontSize: 12.5,
-                                padding: "6px 12px",
-                                borderRadius: 8,
+                                padding: "7px 14px",
+                                borderRadius: 999,
                                 border: isSel
                                   ? "1.5px solid #006c47"
-                                  : "1px solid #e9e7eb",
-                                background: isSel ? "#006c47" : "#fff",
-                                color: isSel ? "#fff" : "#44474e",
-                                fontWeight: isSel ? 700 : 500,
+                                  : "1px solid #e2e8f0",
+                                background: isSel ? "#006c47" : "#ffffff",
+                                color: isSel ? "#fff" : "#475569",
+                                fontWeight: isSel ? 600 : 500,
                                 cursor: "pointer",
                                 display: "inline-flex",
                                 alignItems: "center",
                                 gap: 6,
                                 transition: "all 0.15s ease",
+                                boxShadow: isSel
+                                  ? "0 2px 6px rgba(0,108,71,0.2)"
+                                  : "0 1px 2px rgba(15,23,42,0.03)",
                               }}
                             >
                               {f}
@@ -1135,10 +1149,10 @@ export default function ClientDashboard({
                                     fontSize: 10.5,
                                     background: isSel
                                       ? "rgba(255,255,255,0.25)"
-                                      : "#f0f0f0",
-                                    color: isSel ? "#fff" : "#75777f",
-                                    padding: "1px 6px",
-                                    borderRadius: 10,
+                                      : "#f1f5f9",
+                                    color: isSel ? "#fff" : "#64748b",
+                                    padding: "1px 7px",
+                                    borderRadius: 999,
                                     fontWeight: 700,
                                   }}
                                 >
@@ -1154,13 +1168,11 @@ export default function ClientDashboard({
 
                   {filteredTxs.length === 0 ? (
                     <div
+                      className="dash-card"
                       style={{
                         textAlign: "center",
                         padding: 48,
-                        color: "#75777f",
-                        background: "#fff",
-                        borderRadius: 14,
-                        border: "1px solid #e9e7eb",
+                        color: "#64748b",
                       }}
                     >
                       {txs.length === 0
@@ -1173,15 +1185,11 @@ export default function ClientDashboard({
                   key={tx.id}
                   onClick={() => setDetail(detail?.id === tx.id ? null : tx)}
                   style={{
-                    background: "#fff",
-                    border: "1px solid #e9e7eb",
-                    borderRadius: 14,
-                    padding: "16px 18px",
-                    marginBottom: 10,
+                    padding: "18px 20px",
+                    marginBottom: 12,
                     cursor: "pointer",
-                    transition: "box-shadow .2s",
                   }}
-                  className="card-hover"
+                  className="dash-card"
                 >
                   <div
                     style={{
