@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { Btn, StatusBadge as SB } from "../../components/ui";
-import { CATS, SCFG } from "../../data/constants";
+import { CATS, SCFG, CURR_SYM } from "../../data/constants";
 import AuditModal from "../../components/dashboard/AuditModal";
 import DisputeModal from "../../components/dashboard/DisputeModal";
 import ContractModal from "../../components/dashboard/ContractModal";
@@ -14,7 +14,9 @@ import SubmitDeliverableModal from "../../components/dashboard/SubmitDeliverable
 import SubmittedDeliverablesViewer from "../../components/dashboard/SubmittedDeliverablesViewer";
 import PremiumFeatureTeasers from "../../components/dashboard/PremiumFeatureTeasers";
 import DeveloperApiTab from "../../components/dashboard/DeveloperApiTab";
+import PlatformWorkspaceTab from "../../components/dashboard/PlatformWorkspaceTab";
 import { MilestoneDeadlineCountdown, TransactionDeadlinePill } from "../../components/dashboard/DeadlineBadge";
+import { MoneyStateBadge, FundingSplitPill } from "../../components/dashboard/MoneyStateBadge";
 import { users, transactions, wallet } from "../../utils/api";
 import { sseEmitter } from "../../utils/useSSE";
 
@@ -25,6 +27,7 @@ const VENDOR_TABS = [
   ["wallet", "account_balance_wallet", "Wallet"],
   ["disputes", "gavel", "Disputes"],
   ["kyc", "badge", "KYC"],
+  ["workspace", "workspaces", "Workspace"],
   ["developer", "api", "Developer API"],
   ["settings", "manage_accounts", "Account"],
 ];
@@ -978,9 +981,11 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
                         color: "#001637",
                       }}
                     >
-                      ${job.amount.toLocaleString()} {job.currency}
+                      {CURR_SYM[job.currency] || "$"}{job.amount.toLocaleString()} {job.currency}
                     </div>
                     <SB status={job.status} />
+                    <div style={{ marginTop: 4 }}><MoneyStateBadge tx={job} /></div>
+                    <FundingSplitPill tx={job} />
                   </div>
                 </div>
 
@@ -1382,7 +1387,7 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
                             width: "100%",
                           }}
                         >
-                          ✓ Deliverables Approved! Awaiting client release of escrow funds to your wallet.
+                          ✓ Deliverables Approved! Awaiting client release of milestone funds to your wallet.
                         </div>
                       )}
                       {job.status === "inspection" && (
@@ -1585,7 +1590,7 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
                   color: "#001637",
                 },
                 {
-                  label: "In Escrow",
+                  label: "Funded Balance",
                   value: "$" + inEscrowValue.toLocaleString(),
                   color: "#1a56a0",
                 },
@@ -2125,6 +2130,11 @@ export default function VendorDashboard({ user, onLogout, onUserUpdate, navigate
               </div>
             ))}
           </div>
+        )}
+
+        {/* ── WORKSPACE (Phase 1-4) ── */}
+        {tab === "workspace" && (
+          <PlatformWorkspaceTab user={user} role="vendor" transactions={jobs} />
         )}
 
         {/* ── DEVELOPER API ── */}

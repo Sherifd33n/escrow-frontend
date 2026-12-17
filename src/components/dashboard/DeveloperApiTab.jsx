@@ -380,13 +380,13 @@ export default function DeveloperApiTab() {
             <span className="msym" style={{ fontSize: 16, color: "#006c47" }}>
               api
             </span>
-            B2B ESCROW API
+            B2B TRANSACTIONS API
           </div>
           <h2 style={{ fontSize: 26, fontWeight: 800, color: "#001637", margin: 0, letterSpacing: "-0.02em" }}>
             Developer Platform & API Integration
           </h2>
           <p style={{ color: "#555b68", fontSize: 14.5, margin: "6px 0 0", maxWidth: 720, lineHeight: 1.5 }}>
-            Incorporate Lumbrr’s escrow infrastructure into marketplaces, e-commerce stores, freelance platforms, and
+            Incorporate Lumbrr’s transaction infrastructure into marketplaces, e-commerce stores, freelance platforms, and
             custom applications.
           </p>
         </div>
@@ -503,13 +503,13 @@ export default function DeveloperApiTab() {
                 <span className="msym" style={{ fontSize: 16 }}>
                   verified_user
                 </span>
-                PRODUCTION-GRADE ESCROW INFRASTRUCTURE
+                PRODUCTION-GRADE TRANSACTION INFRASTRUCTURE
               </div>
               <h3 style={{ fontSize: 24, fontWeight: 800, margin: "0 0 10px", color: "#fff", letterSpacing: "-0.01em" }}>
-                B2B Escrow Engine for Any Platform
+                B2B Transaction Engine for Any Platform
               </h3>
               <p style={{ fontSize: 14.5, lineHeight: 1.6, color: "rgba(255,255,255,0.85)", margin: "0 0 20px" }}>
-                Automate escrow holds, milestones, programmatic releases, dispute handling, and real-time webhook
+                Automate milestone funding, programmatic releases, dispute handling, and real-time webhook
                 notifications with simple, authenticated REST endpoints.
               </p>
 
@@ -566,8 +566,8 @@ export default function DeveloperApiTab() {
             {[
               {
                 icon: "lock_clock",
-                title: "Automated Escrow Holds",
-                desc: "Funds are securely locked in Lumbrr escrow until buyer approval or inspection expiration.",
+                title: "Automated Milestone Controls",
+                desc: "Funds are verified through our payment partner and released upon buyer approval or review completion.",
               },
               {
                 icon: "currency_exchange",
@@ -635,13 +635,13 @@ export default function DeveloperApiTab() {
               {[
                 {
                   step: "01",
-                  title: "Create Escrow",
+                  title: "Create Transaction",
                   desc: "Call POST /api/v1/escrows with buyer/seller emails, amount, and milestone parameters.",
                 },
                 {
                   step: "02",
                   title: "Direct Buyer Checkout",
-                  desc: "Redirect your buyer to the returned paymentUrl (Paystack/Card/Bank) to fund the escrow.",
+                  desc: "Redirect your buyer to the returned paymentUrl (Paystack/Card/Bank) to fund the transaction.",
                 },
                 {
                   step: "03",
@@ -746,7 +746,7 @@ export default function DeveloperApiTab() {
                 No {keyEnvFilter !== "all" ? keyEnvFilter.toUpperCase() : ""} API Keys Found
               </div>
               <p style={{ color: "#64748b", fontSize: 14, maxWidth: 440, margin: "0 auto 20px" }}>
-                Generate your API key credentials to integrate Lumbrr escrow deals into your external checkout or app.
+                Generate your API key credentials to integrate Lumbrr transactions into your external checkout or app.
               </p>
               <button
                 onClick={() => {

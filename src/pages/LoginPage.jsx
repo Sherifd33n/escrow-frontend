@@ -53,7 +53,7 @@ const LoginPage = ({ onSuccess, setPendingUser, navigate }) => {
             <span className="msym" style={{fontSize:28,color:"#fff"}}>shield_lock</span>
           </div>
           <h1 style={{fontFamily:"'Inter',sans-serif",fontSize:28,fontWeight:700,color:"#001637",letterSpacing:"-.4px",marginBottom:6}}>Welcome back</h1>
-          <p style={{fontSize:14,color:"#44474e",lineHeight:1.6}}>Sign in to your Escrow account</p>
+          <p style={{fontSize:14,color:"#44474e",lineHeight:1.6}}>Sign in to your Lumbrr account</p>
         </div>
         <div className="auth-card">
           {done?(
@@ -108,7 +108,7 @@ const LoginPage = ({ onSuccess, setPendingUser, navigate }) => {
                 </button>
               </div>
               <p style={{textAlign:"center",fontSize:13.5,color:"#44474e",borderTop:"1px solid #e4e2e5",paddingTop:16,margin:0}}>
-                New to Escrow?{" "}
+                New to Lumbrr?{" "}
                 <span style={{color:"#001637",fontWeight:700,cursor:"pointer"}} onClick={()=>navigate("signup")}>Create a free account →</span>
               </p>
             </form>

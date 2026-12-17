@@ -13,6 +13,7 @@ import AIDisputeAnalysisCard from "./AIDisputeAnalysisCard";
 import DisputeResolveModal from "./DisputeResolveModal";
 import KYCEditModal from "./KYCEditModal";
 import AdminSubscriptionModal from "./AdminSubscriptionModal";
+import AdminPlatformOpsTab from "./AdminPlatformOpsTab";
 
 const AdminPanel = ({ onBack, onLogout }) => {
   const handleExit = onBack || onLogout;
@@ -383,7 +384,7 @@ const AdminPanel = ({ onBack, onLogout }) => {
   };
 
   const handleDeleteUser = async (user) => {
-    const confirmMsg = `Are you sure you want to permanently delete user "${user.name || "User"}" (${user.email || "ID: " + user.id})?\n\nThis will completely delete all their transactions, escrow funds, KYC records, and associated data. This action cannot be undone.`;
+    const confirmMsg = `Are you sure you want to permanently delete user "${user.name || "User"}" (${user.email || "ID: " + user.id})?\n\nThis will completely delete all their transactions, funded balances, KYC records, and associated data. This action cannot be undone.`;
     if (!window.confirm(confirmMsg)) return;
 
     const { error } = await admin.deleteUser(user.id);
@@ -398,7 +399,7 @@ const AdminPanel = ({ onBack, onLogout }) => {
   };
 
   const handleDeleteTransaction = async (tx) => {
-    const confirmMsg = `Are you sure you want to permanently delete transaction #${tx.txn_code || tx.id} ("${tx.title || tx.category || "Untitled"}")?\n\nThis will permanently delete this escrow transaction, milestones, submissions, disputes, and related events. This action cannot be undone.`;
+    const confirmMsg = `Are you sure you want to permanently delete transaction #${tx.txn_code || tx.id} ("${tx.title || tx.category || "Untitled"}")?\n\nThis will permanently delete this transaction, milestones, submissions, disputes, and related events. This action cannot be undone.`;
     if (!window.confirm(confirmMsg)) return;
 
     const { error } = await admin.deleteTransaction(tx.id);
@@ -786,7 +787,7 @@ const AdminPanel = ({ onBack, onLogout }) => {
                     marginBottom: 16,
                   }}
                 >
-                  Escrow Milestones
+                  Transaction Milestones
                 </h3>
                 <div
                   style={{ display: "flex", flexDirection: "column", gap: 10 }}
@@ -1000,7 +1001,7 @@ const AdminPanel = ({ onBack, onLogout }) => {
                       fontSize: 13,
                     }}
                   >
-                    <span style={{ color: T.gray500 }}>Escrow Balance</span>
+                    <span style={{ color: T.gray500 }}>Funded Balance</span>
                     <span style={{ fontWeight: 700, color: T.green }}>
                       ${parseFloat(t.escrow_balance).toLocaleString()}
                     </span>
@@ -1185,6 +1186,7 @@ const AdminPanel = ({ onBack, onLogout }) => {
     { id: "kyc", label: "KYC Queue", icon: "verified_user", count: pendingKycCount, badgeColor: "#f59e0b" },
     { id: "portfolios", label: "Portfolios", icon: "folder_shared", count: portfolioQueue.length, badgeColor: "#8b5cf6" },
     { id: "reviews", label: "Reviews", icon: "reviews" },
+    { id: "platform_ops", label: "Platform Ops", icon: "admin_panel_settings" },
   ];
 
   return (
@@ -1738,7 +1740,7 @@ const AdminPanel = ({ onBack, onLogout }) => {
         >
           {[
             {
-              l: "Total in Escrow",
+              l: "Total Funded",
               v: `$${totalEscrow.toLocaleString()}`,
               i: "lock",
               c: T.green,
@@ -4000,6 +4002,7 @@ const AdminPanel = ({ onBack, onLogout }) => {
             )}
           </div>
         )}
+        {tab === "platform_ops" && <AdminPlatformOpsTab />}
         {/* KYC Edit Modal */}
         <KYCEditModal
           submission={editingKyc}

@@ -537,7 +537,7 @@ const ContractModal = ({ tx, scope, user, onClose, onScopeUpdated }) => {
               <span className="msym" style={{ fontSize: 20 }}>
                 description
               </span>
-              Escrow Contract
+              Service Agreement
             </div>
             <div style={{ fontSize: 12, opacity: 0.7, marginTop: 3 }}>
               {title}
@@ -738,7 +738,7 @@ const ContractModal = ({ tx, scope, user, onClose, onScopeUpdated }) => {
             <span>
               {hasScope
                 ? "This contract reflects the confirmed AI-generated project scope agreed upon at transaction creation."
-                : "No AI scope was attached to this transaction. The contract shows general escrow terms."}
+                : "No AI scope was attached to this transaction. The agreement shows standard transaction terms."}
             </span>
           </div>
 
@@ -748,7 +748,7 @@ const ContractModal = ({ tx, scope, user, onClose, onScopeUpdated }) => {
           <InfoRow label="Service Provider" value={sellerName} />
           <InfoRow label="Project Title" value={title} />
           <InfoRow label="Category" value={category} />
-          <InfoRow label="Escrow Value" value={amount} />
+          <InfoRow label="Transaction Value" value={amount} />
 
           {/* ── PROJECT OVERVIEW ── */}
           {overview && (
@@ -881,20 +881,21 @@ const ContractModal = ({ tx, scope, user, onClose, onScopeUpdated }) => {
             </div>
           </div>
 
-          {/* ── ESCROW TERMS ── */}
-          <SectionHeader>8. Escrow &amp; Payment Terms</SectionHeader>
+          {/* ── PAYMENT TERMS ── */}
+          <SectionHeader>8. Payment &amp; Settlement Terms</SectionHeader>
           <div style={{ fontSize: 13, color: "#334155", lineHeight: 1.7 }}>
             <div>
-              • Funds of <strong>{amount}</strong> are deposited and held
-              securely in Escrow regulated trust accounts.
+              • Funds of <strong>{amount}</strong> are verified through our
+              payment partner and tracked according to the agreed milestone
+              schedule.
             </div>
             <div>
               • Milestone funds are released to the Service Provider upon Client
               approval and verification.
             </div>
             <div>
-              • Unresolved disputes are adjudicated via Escrow Binding
-              Arbitration.
+              • Unresolved disputes are reviewed through Lumbrr&apos;s
+              structured dispute resolution process.
             </div>
           </div>
 
@@ -909,7 +910,7 @@ const ContractModal = ({ tx, scope, user, onClose, onScopeUpdated }) => {
             }}
           >
             This Agreement is binding between the Client and Service Provider
-            upon confirmation of the escrow transaction.
+            upon mutual confirmation of the transaction.
           </p>
         </div>
 

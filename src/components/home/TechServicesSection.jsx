@@ -110,7 +110,7 @@ export default function TechServicesSection({ onSignup }) {
             margin: "0 auto 12px",
           }}
         >
-          Escrow protection across{" "}
+          Structured transaction support across{" "}
           <span
             style={{ color: "#47E05C", fontFamily: "'Pattaya', sans-serif" }}
           >
@@ -129,8 +129,9 @@ export default function TechServicesSection({ onSignup }) {
             lineHeight: 1.6,
           }}
         >
-          Every technology project gets protected payments, clearly defined
-          deliverables, and AI-powered oversight from start to resolution.
+          Every technology project gets milestone-based payments, clearly
+          defined deliverables, and AI-assisted oversight from start to
+          resolution.
         </p>
 
         {/* Cards Grid */}

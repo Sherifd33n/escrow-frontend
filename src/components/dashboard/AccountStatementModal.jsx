@@ -163,7 +163,7 @@ export default function AccountStatementModal({ onClose }) {
                 Account Statement
               </div>
               <div style={{ fontSize: 12, color: "#a8c8ff", marginTop: 2 }}>
-                Lumbrr Escrow Financial Statement
+                Lumbrr Financial Statement
               </div>
             </div>
           </div>

@@ -205,7 +205,7 @@ export default function ServicesPage({ navigate, user }) {
               Hire Tech Professionals
             </h1>
             <p style={{fontSize:15,color:"#75777f",maxWidth:520,margin:"0 auto",lineHeight:1.6}}>
-              All payments protected by escrow. Book a service and funds are held safely until delivery is approved.
+              Milestone-based payments verified through our payment partner until delivery is approved.
             </p>
           </div>
 

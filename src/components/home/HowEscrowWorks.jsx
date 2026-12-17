@@ -18,7 +18,7 @@ export default function HowEscrowWorks() {
             marginBottom: 10,
           }}
         >
-          HOW ESCROW WORKS
+          HOW LUMBRR WORKS
         </div>
         <h2
           style={{
@@ -32,7 +32,7 @@ export default function HowEscrowWorks() {
             lineHeight: 1.2,
           }}
         >
-          Your payment stays <span style={{ color: "#00B852" }}>protected</span>{" "}
+          Your payment stays <span style={{ color: "#00B852" }}>verified</span>{" "}
           until the work is resolved.
         </h2>
         <p
@@ -45,9 +45,9 @@ export default function HowEscrowWorks() {
             lineHeight: 1.6,
           }}
         >
-          Funds are secured in escrow while the project is completed. Payment is
-          released when the agreed work is approved or held while a dispute is
-          reviewed.
+          Funding is verified through our payment partner while the project is
+          completed. Payment is released when the agreed work is approved or
+          held while a dispute is reviewed.
         </p>
 
         <hr
@@ -74,7 +74,7 @@ export default function HowEscrowWorks() {
             {
               n: 1,
               title: "CLIENT FUNDS",
-              desc: "Payment is made and held securely in escrow.",
+              desc: "Payment is made and verified through our payment partner.",
               icon: "person",
             },
             {
@@ -236,7 +236,7 @@ export default function HowEscrowWorks() {
             },
             {
               title: "MANUAL REVIEW",
-              desc: "For complex cases, our escrow specialists provide a final resolution.",
+              desc: "For complex cases, our dispute specialists provide a final resolution.",
               icon: "person_search",
             },
           ].map((d, i) => (

@@ -517,7 +517,7 @@ export default function AIDisputeResolutionSection() {
                   margin: "0 0 20px 0",
                 }}
               >
-                Disputes that require human judgment are reviewed by an escrow
+                Disputes that require human judgment are reviewed by a dispute
                 specialist.
               </p>
             </div>

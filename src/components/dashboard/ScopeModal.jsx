@@ -399,7 +399,10 @@ const ScopeModal = ({ catLabel, currentAmount, transactionId, initialScope, onCl
                   lineHeight: 1.7,
                 }}
               >
-                Describe what you need in plain English. AI will generate deliverables, milestones, and acceptance criteria — which you can fully edit and adjust before attaching to your escrow contract.
+                <div style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", color: "#006c47", marginBottom: 4 }}>
+                  AI-generated, advisory · Draft suggestion only (requires mutual acceptance)
+                </div>
+                Describe what you need in plain English. AI will generate deliverables, milestones, and acceptance criteria — which you can fully edit and adjust before attaching to your project agreement.
               </div>
               <F label="Project Description" req>
                 <textarea

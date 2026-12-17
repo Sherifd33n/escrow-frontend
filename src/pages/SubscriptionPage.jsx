@@ -80,7 +80,7 @@ function PlanCard({ plan, billing, onSubscribe, currentPlan, pendingPlan, loadin
         {/* Quick stats chips */}
         <div style={{ display:"flex", gap:6, marginTop:18, flexWrap:"wrap" }}>
           {[
-            { icon:"lock",      label: plan.maxEscrow >= 999999 ? "Unlimited escrow" : `$${(plan.maxEscrow/1000).toFixed(0)}k max` },
+            { icon:"lock",      label: plan.maxEscrow >= 999999 ? "Unlimited volume" : `$${(plan.maxEscrow/1000).toFixed(0)}k max` },
             { icon:"handshake", label: plan.maxActiveDeals >= 999 ? "∞ deals" : `${plan.maxActiveDeals} deals` },
             { icon:"percent",   label: plan.escrowFee + " fee" },
           ].map(s => (
@@ -267,7 +267,7 @@ export default function SubscriptionPage({ navigate, user }) {
             Choose your plan
           </div>
           <h1 style={{ fontSize:"clamp(28px,5vw,46px)", fontWeight:800, color:"#001637", letterSpacing:"-1px", marginBottom:14, lineHeight:1.2 }}>
-            Escrow Plans Built for<br />
+            Transaction Plans Built for<br />
             <span style={{ background:"linear-gradient(135deg,#C9A84C,#F5C842)", WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent" }}>Every Tech Business</span>
           </h1>
           <p style={{ fontSize:16, color:"#75777f", maxWidth:520, margin:"0 auto 28px" }}>
@@ -310,9 +310,9 @@ export default function SubscriptionPage({ navigate, user }) {
               </thead>
               <tbody>
                 {[
-                  ["Max Escrow",       "$5,000",  "$50,000",   "Unlimited"],
+                  ["Max Transaction",  "$5,000",  "$50,000",   "Unlimited"],
                   ["Active Deals",     "3",       "15",        "Unlimited"],
-                  ["Escrow Fee",       "3.5%",    "2.5%",      "1.5%"],
+                  ["Transaction Fee",  "3.5%",    "2.5%",      "1.5%"],
                   ["AI Audits/mo",     "2",       "15",        "Unlimited"],
                   ["KYC Level",        "Level 2", "Level 3",   "Level 4"],
                   ["Support SLA",      "48 hours","12 hours",  "Dedicated"],

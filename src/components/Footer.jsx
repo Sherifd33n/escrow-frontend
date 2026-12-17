@@ -49,11 +49,12 @@ export default function Footer() {
                 marginBottom: 18,
               }}
             >
-              The AI-powered escrow platform for tech services — protecting
-              clients and providers worldwide.
+              The AI-assisted transaction platform for tech services —
+              structured agreements and milestone payments for clients and
+              providers worldwide.
             </p>
             <div style={{ display: "flex", gap: 7, flexWrap: "wrap" }}>
-              {["AI Auditing", "KYC", "Dispute AI", "$5B+ Protected"].map(
+              {["AI Auditing", "KYC", "Dispute AI", "Audit Trail"].map(
                 (b) => (
                   <span
                     key={b}
@@ -77,10 +78,10 @@ export default function Footer() {
             {
               title: "Services",
               links: [
-                "Software Dev Escrow",
-                "Mobile App Escrow",
-                "Website Escrow",
-                "UI/UX Escrow",
+                "Software Dev",
+                "Mobile Apps",
+                "Web Development",
+                "UI/UX Design",
                 "Cybersecurity",
                 "Cloud & DevOps",
                 "AI Development",
@@ -105,7 +106,7 @@ export default function Footer() {
               title: "Business",
               links: [
                 "Enterprise Plans",
-                "Escrow API",
+                "Transactions API",
                 "White Label",
                 "Become a Partner",
                 "API Documentation",
@@ -116,7 +117,7 @@ export default function Footer() {
             {
               title: "Company",
               links: [
-                "About Escrow",
+                "About Lumbrr",
                 "Careers",
                 "Blog",
                 "Press",
@@ -169,11 +170,10 @@ export default function Footer() {
           }}
         >
           <span style={{ fontSize: 12, color: "rgba(255,255,255,.28)" }}>
-            © 2005–2025 Escrow Inc. All rights reserved. Licensed financial
-            services provider.
+            © {new Date().getFullYear()} Lumbrr. All rights reserved.
           </span>
           <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
-            {["Privacy", "Terms", "Licenses", "Legal", "Cookies", "GDPR"].map(
+            {["Privacy", "Terms", "Security", "Legal", "Cookies", "GDPR"].map(
               (l) => (
                 <span
                   key={l}

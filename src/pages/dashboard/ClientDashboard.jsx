@@ -12,19 +12,22 @@ import SettingsTab from "../../components/dashboard/SettingsTab";
 import WalletTab from "../../components/dashboard/WalletTab";
 import SubscriptionsTab from "../../components/dashboard/SubscriptionsTab";
 import DeveloperApiTab from "../../components/dashboard/DeveloperApiTab";
+import PlatformWorkspaceTab from "../../components/dashboard/PlatformWorkspaceTab";
 import PremiumFeatureTeasers from "../../components/dashboard/PremiumFeatureTeasers";
 import ReviewModal from "../../components/dashboard/ReviewModal";
 import SubmittedDeliverablesViewer from "../../components/dashboard/SubmittedDeliverablesViewer";
 import { MilestoneDeadlineCountdown, TransactionDeadlinePill } from "../../components/dashboard/DeadlineBadge";
+import { MoneyStateBadge } from "../../components/dashboard/MoneyStateBadge";
 import { users, transactions, wallet } from "../../utils/api";
 import { sseEmitter } from "../../utils/useSSE";
 
 const TABS = [
   ["overview", "home", "Overview"],
-  ["services", "storefront", "Services"],
+  // ["services", "storefront", "Services"],
   ["transactions", "dashboard", "Transactions"],
   ["wallet", "account_balance_wallet", "Wallet"],
   ["payments", "receipt_long", "Payments"],
+  ["workspace", "workspaces", "Workspace"],
   ["developer", "api", "Developer API"],
   ["kyc", "badge", "KYC"],
   ["disputes", "gavel", "Disputes"],
@@ -632,6 +635,7 @@ export default function ClientDashboard({
             flexShrink: 0,
           }}
         >
+          {/* Services topbar button commented out for now
           <button
             onClick={() => navigate("services")}
             style={{
@@ -658,6 +662,7 @@ export default function ClientDashboard({
               Services
             </span>
           </button>
+          */}
           <button
             onClick={onLogout}
             style={{
@@ -736,7 +741,7 @@ export default function ClientDashboard({
                 Welcome back, {user?.name?.split(" ")[0] || "Client"}
               </h1>
               <p style={{ color: "#64748b", fontSize: 14 }}>
-                Here's a summary of your escrow activity.
+                Here's a summary of your transaction activity.
               </p>
             </div>
             {/* Stats */}
@@ -758,7 +763,7 @@ export default function ClientDashboard({
                 },
                 {
                   icon: "payments",
-                  label: "Total In Escrow",
+                  label: "Total Funded",
                   value: "$" + totalValue.toLocaleString(),
                   color: "#006c47",
                   bg: "#ecfdf5",
@@ -975,72 +980,150 @@ export default function ClientDashboard({
           </div>
         )}
 
-        {/* ── SERVICES (browse) ── */}
-        {tab === "services" && (
+        {/* ── SERVICES (Commented out for now — preserved for later) ── */}
+        {/* {tab === "services" && (
           <div>
-            <div style={{ marginBottom: 20 }}>
-              <h1
-                style={{
-                  fontSize: "clamp(20px,3vw,26px)",
-                  fontWeight: 800,
-                  color: "#001637",
-                  marginBottom: 6,
-                }}
-              >
-                Digital Services
-              </h1>
-              <p style={{ color: "#75777f", fontSize: 14 }}>
-                Browse and hire verified tech vendors — all payments protected
-                by escrow.
-              </p>
-            </div>
-            <div style={{ display: "flex", gap: 10, marginBottom: 20 }}>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "flex-end",
+                flexWrap: "wrap",
+                gap: 12,
+                marginBottom: 22,
+              }}
+            >
+              <div>
+                <h1
+                  style={{
+                    fontSize: "clamp(20px,3vw,26px)",
+                    fontWeight: 800,
+                    color: "#0f172a",
+                    letterSpacing: "-0.025em",
+                    marginBottom: 4,
+                  }}
+                >
+                  Start a Transaction by Service Category
+                </h1>
+                <p style={{ color: "#64748b", fontSize: 14 }}>
+                  Pick a technology service category to invite your provider, define milestones, and fund securely through our payment partner.
+                </p>
+              </div>
               <button
                 onClick={() => navigate("services")}
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
-                  gap: 8,
-                  background: "#006c47",
-                  color: "#fff",
-                  border: "none",
-                  borderRadius: 9,
-                  padding: "10px 18px",
-                  fontSize: 14,
-                  fontWeight: 700,
-                  cursor: "pointer",
-                }}
-              >
-                <span className="msym" style={{ fontSize: 18 }}>
-                  open_in_new
-                </span>{" "}
-                Browse Services
-              </button>
-              {/* [SUBSCRIPTION SYSTEM COMMENTED OUT - PURE ESCROW FEE COMMISSION MODEL] */}
-              {/* <button
-                onClick={() => navigate("subscription")}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 8,
-                  background: "transparent",
-                  color: "#001637",
-                  border: "1px solid #c5c6cf",
-                  borderRadius: 9,
-                  padding: "10px 18px",
-                  fontSize: 14,
+                  gap: 6,
+                  background: "#ffffff",
+                  color: "#0f172a",
+                  border: "1px solid #cbd5e1",
+                  borderRadius: 10,
+                  padding: "9px 14px",
+                  fontSize: 13,
                   fontWeight: 600,
                   cursor: "pointer",
+                  boxShadow: "0 1px 2px rgba(15,23,42,.04)",
                 }}
               >
-                <span className="msym" style={{ fontSize: 18 }}>
-                  diamond
-                </span>{" "}
-                Subscription Plans
-              </button> */}
+                <span className="msym" style={{ fontSize: 17, color: "#475569" }}>
+                  open_in_new
+                </span>
+                Public Services Page
+              </button>
+            </div>
+
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))",
+                gap: 14,
+              }}
+            >
+              {CATS.map((cat) => {
+                const iconMap = {
+                  software: "code",
+                  mobile: "smartphone",
+                  web: "language",
+                  uiux: "palette",
+                  cyber: "security",
+                  cloud: "cloud",
+                  ai: "smart_toy",
+                  it: "support_agent",
+                  data: "analytics",
+                  docs: "description",
+                };
+                return (
+                  <div
+                    key={cat.id}
+                    className="dash-kpi-card"
+                    onClick={() => {
+                      setNf((p) => ({ ...p, type: cat.id }));
+                      setShowNew(true);
+                    }}
+                    style={{
+                      cursor: "pointer",
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "space-between",
+                      gap: 14,
+                    }}
+                  >
+                    <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                      <div
+                        style={{
+                          width: 42,
+                          height: 42,
+                          borderRadius: 11,
+                          background: `${cat.color}16`,
+                          border: `1px solid ${cat.color}28`,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          flexShrink: 0,
+                        }}
+                      >
+                        <span
+                          className="msym"
+                          style={{ fontSize: 21, color: cat.color }}
+                        >
+                          {iconMap[cat.id] || "work"}
+                        </span>
+                      </div>
+                      <div
+                        style={{
+                          fontWeight: 700,
+                          fontSize: 14.5,
+                          color: "#0f172a",
+                          lineHeight: 1.3,
+                        }}
+                      >
+                        {cat.label}
+                      </div>
+                    </div>
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        paddingTop: 10,
+                        borderTop: "1px solid #f1f5f9",
+                        fontSize: 12.5,
+                        fontWeight: 600,
+                        color: "#006c47",
+                      }}
+                    >
+                      <span>Invite your provider</span>
+                      <span className="msym" style={{ fontSize: 16 }}>
+                        arrow_forward
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
-        )}
+        )} */}
 
         {/* ── TRANSACTIONS ── */}
         {tab === "transactions" && (
@@ -1234,6 +1317,7 @@ export default function ClientDashboard({
                         {tx.currency} {tx.amount.toLocaleString()}
                       </div>
                       <SB status={tx.status} />
+                      <div style={{ marginTop: 4 }}><MoneyStateBadge tx={tx} /></div>
                     </div>
                   </div>
                   {detail?.id === tx.id && (
@@ -1451,7 +1535,7 @@ export default function ClientDashboard({
                                 if (submittedM) {
                                   if (
                                     window.confirm(
-                                      `Approve milestone "${submittedM.title || "Deliverable"}"?\n\n(Escrow funds remain securely in escrow until all deliverables are completed and you choose to release them.)`,
+                                      `Approve milestone "${submittedM.title || "Deliverable"}"?\n\n(Funded amounts remain allocated until all deliverables are completed and you choose to release them.)`,
                                     )
                                   ) {
                                     const res =
@@ -1465,7 +1549,7 @@ export default function ClientDashboard({
                                 } else {
                                   if (
                                     window.confirm(
-                                      "Approve submitted work?\n\n(Escrow funds will be ready for your release.)",
+                                      "Approve submitted work?\n\n(Funds will be ready for your release.)",
                                     )
                                   ) {
                                     const res = await transactions.updateStatus(
@@ -1674,7 +1758,7 @@ export default function ClientDashboard({
                               lineHeight: 1.5,
                             }}
                           >
-                            All project deliverables have been reviewed and approved. If you are satisfied with the completed project, you can now release the escrow funds (${Number(tx.escrow_balance || tx.amount || 0).toLocaleString()}) to the service provider.
+                            All project deliverables have been reviewed and approved. If you are satisfied with the completed project, you can now release the funded amount (${Number(tx.escrow_balance || tx.amount || 0).toLocaleString()}) to the service provider.
                           </div>
                           <div
                             style={{
@@ -1690,7 +1774,7 @@ export default function ClientDashboard({
                                 e.stopPropagation();
                                 if (
                                   window.confirm(
-                                    `Release $${Number(tx.escrow_balance || tx.amount || 0).toLocaleString()} from escrow to ${tx.seller_name || "the provider"}? This will complete the transaction.`,
+                                    `Release $${Number(tx.escrow_balance || tx.amount || 0).toLocaleString()} to ${tx.seller_name || "the provider"}? This will complete the transaction.`,
                                   )
                                 ) {
                                   const res = await transactions.releaseEscrow(
@@ -1699,7 +1783,7 @@ export default function ClientDashboard({
                                   if (res.error) alert(res.error);
                                   else {
                                     alert(
-                                      "Escrow funds released successfully! Transaction marked as completed.",
+                                      "Funds released successfully! Transaction marked as completed.",
                                     );
                                     fetchDashboardData();
                                   }
@@ -1709,7 +1793,7 @@ export default function ClientDashboard({
                               <span className="msym" style={{ fontSize: 16 }}>
                                 payments
                               </span>{" "}
-                              Release Escrow Funds to Provider
+                              Release Funds to Provider
                             </Btn>
                           </div>
                         </div>
@@ -1887,6 +1971,11 @@ export default function ClientDashboard({
           />
         )}
 
+        {/* ── WORKSPACE (Phase 1-4) ── */}
+        {tab === "workspace" && (
+          <PlatformWorkspaceTab user={user} role="client" transactions={txs} />
+        )}
+
         {/* ── DEVELOPER API ── */}
         {tab === "developer" && (
           <DeveloperApiTab user={user} />
@@ -1913,7 +2002,7 @@ export default function ClientDashboard({
               Identity Verification (KYC)
             </h2>
             <p style={{ color: "#75777f", fontSize: 13.5, marginBottom: 20 }}>
-              Verify your identity to unlock higher escrow limits and trust
+              Verify your identity to unlock higher transaction limits and trust
               badges.
             </p>
             {[
@@ -2231,7 +2320,7 @@ export default function ClientDashboard({
               >
                 <div>
                   <div style={{ fontWeight: 700, fontSize: 16 }}>
-                    New Escrow Transaction
+                    New Transaction
                   </div>
                   <div style={{ fontSize: 12, opacity: 0.6, marginTop: 2 }}>
                     Step {ns} of 3 —{" "}

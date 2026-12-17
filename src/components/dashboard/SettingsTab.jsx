@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { T, fs } from "../../tokens";
 import { Btn, Spin } from "../../components/ui";
-import { users } from "../../utils/api";
+import { users, platform } from "../../utils/api";
 
 const SettingsTab = ({ user, onUserUpdate, onLogout }) => {
   const [twoFA, setTwoFA] = useState(!!user?.two_factor_enabled);
@@ -159,6 +159,48 @@ const SettingsTab = ({ user, onUserUpdate, onLogout }) => {
   const [twoFAPw, setTwoFAPw] = useState("");
   const [twoFAErr, setTwoFAErr] = useState("");
   const [twoFALd, setTwoFALd] = useState(false);
+
+  // Authenticator App (TOTP MFA - Phase 1 Sec 24.1)
+  const [totpEnrollData, setTotpEnrollData] = useState(null);
+  const [totpCode, setTotpCode] = useState("");
+  const [totpStatus, setTotpStatus] = useState(user?.totp_enabled ? "active" : "idle");
+  const [totpMsg, setTotpMsg] = useState("");
+  const [totpBusy, setTotpBusy] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    platform.getTotpStatus().then(({ data }) => {
+      if (active && data?.active) setTotpStatus("active");
+    }).catch(() => {});
+    return () => { active = false; };
+  }, []);
+
+  const handleEnrollTotp = async () => {
+    setTotpBusy(true);
+    setTotpMsg("");
+    const { data, error } = await platform.enrollTotp();
+    setTotpBusy(false);
+    if (error) return setTotpMsg(error);
+    setTotpEnrollData(data);
+    setTotpStatus("enrolling");
+  };
+
+  const handleVerifyTotp = async () => {
+    if (!totpCode || totpCode.trim().length < 6) {
+      return setTotpMsg("Enter the 6-digit code from your authenticator app.");
+    }
+    setTotpBusy(true);
+    setTotpMsg("");
+    const { data, error } = await platform.verifyTotp(totpCode.trim());
+    setTotpBusy(false);
+    if (error || !data?.verified) {
+      return setTotpMsg(error || "Invalid TOTP code. Please try again.");
+    }
+    setTotpStatus("active");
+    setTotpEnrollData(null);
+    setTotpCode("");
+    setTotpMsg("Authenticator App (TOTP) MFA is now active.");
+  };
 
   // Start 2FA Enable Flow
   const handleStart2FAEnable = async () => {
@@ -684,6 +726,59 @@ const SettingsTab = ({ user, onUserUpdate, onLogout }) => {
                   {twoFALd ? <Spin /> : "Enable 2FA"}
                 </Btn>
               )}
+
+              {/* Authenticator App (TOTP MFA) */}
+              <div style={{ marginTop: 18, paddingTop: 14, borderTop: `1px solid ${T.gray200}` }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 6 }}>
+                  <div style={{ fontSize: 13.5, fontWeight: 700, color: T.ink }}>
+                    Authenticator App (TOTP)
+                  </div>
+                  <span style={{ fontSize: 11.5, fontWeight: 700, color: totpStatus === "active" ? "#047857" : T.gray500 }}>
+                    {totpStatus === "active" ? "Active" : "Not enrolled"}
+                  </span>
+                </div>
+                <p style={{ margin: "0 0 10px", fontSize: 12, color: T.gray500 }}>
+                  Use Google Authenticator, Authy, or 1Password for step-up verification on high-value approvals.
+                </p>
+                {totpStatus === "enrolling" && totpEnrollData ? (
+                  <div style={{ display: "flex", flexDirection: "column", gap: 8, background: "#f8fafc", padding: 10, borderRadius: 8 }}>
+                    <div style={{ fontSize: 11.5, color: T.gray600 }}>
+                      Secret Key: <code style={{ fontWeight: 700, userSelect: "all" }}>{totpEnrollData.secret}</code>
+                    </div>
+                    {(totpEnrollData.otpauthUri || totpEnrollData.otpauthUrl) && (
+                      <div style={{ fontSize: 11, color: T.gray500, wordBreak: "break-all" }}>
+                        URI: {totpEnrollData.otpauthUri || totpEnrollData.otpauthUrl}
+                      </div>
+                    )}
+                    <div style={{ display: "flex", gap: 8 }}>
+                      <input
+                        value={totpCode}
+                        onChange={(e) => setTotpCode(e.target.value)}
+                        placeholder="6-digit app code"
+                        maxLength={6}
+                        style={{ flex: 1, padding: "7px 10px", borderRadius: 6, border: `1px solid ${T.gray300}`, fontSize: 13 }}
+                      />
+                      <Btn variant="primary" style={{ fontSize: 12, padding: "7px 12px" }} disabled={totpBusy} onClick={handleVerifyTotp}>
+                        {totpBusy ? <Spin /> : "Verify"}
+                      </Btn>
+                    </div>
+                  </div>
+                ) : (
+                  <Btn
+                    variant="secondary"
+                    style={{ fontSize: 12.5, padding: "7px 14px" }}
+                    disabled={totpBusy}
+                    onClick={handleEnrollTotp}
+                  >
+                    {totpBusy ? <Spin /> : totpStatus === "active" ? "Re-enroll Authenticator" : "Set Up Authenticator App"}
+                  </Btn>
+                )}
+                {totpMsg && (
+                  <div style={{ marginTop: 8, fontSize: 12, fontWeight: 600, color: totpStatus === "active" ? "#047857" : T.red }}>
+                    {totpMsg}
+                  </div>
+                )}
+              </div>
             </div>
             {/* Login Activity */}
             <div
@@ -988,7 +1083,7 @@ const SettingsTab = ({ user, onUserUpdate, onLogout }) => {
                 {
                   k: "discovery",
                   label: "Public Profile Discovery",
-                  desc: "Allow other users to find you by email or name during escrow setup.",
+                  desc: "Allow other users to find you by email or name during transaction setup.",
                 },
                 {
                   k: "marketing",
@@ -1520,7 +1615,7 @@ const SettingsTab = ({ user, onUserUpdate, onLogout }) => {
                 marginBottom: 14,
               }}
             >
-              Permanently delete your account and all associated escrow history.
+              Permanently delete your account and all associated transaction history.
               This action cannot be undone.
             </p>
             {deleteErr && (
@@ -1544,13 +1639,40 @@ const SettingsTab = ({ user, onUserUpdate, onLogout }) => {
               </div>
             )}
             {!showDelete ? (
-              <Btn
-                variant="red"
-                style={{ width: "100%", fontSize: 13 }}
-                onClick={() => setShowDelete(true)}
-              >
-                Delete Account
-              </Btn>
+              <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                <Btn
+                  variant="secondary"
+                  style={{ width: "100%", fontSize: 12.5 }}
+                  onClick={async () => {
+                    const { error } = await platform.downloadDsarExport();
+                    if (error) alert(error);
+                  }}
+                >
+                  Download My Personal Data (JSON)
+                </Btn>
+                <Btn
+                  variant="secondary"
+                  style={{ width: "100%", fontSize: 12.5 }}
+                  onClick={async () => {
+                    if (!window.confirm("Submit a data erasure request? Accounts with financial history are restricted under statutory retention requirements.")) return;
+                    const { data, error } = await platform.requestPrivacyDeletion("User requested data erasure");
+                    if (error) alert(error);
+                    else {
+                      alert(data?.message || "Privacy request processed.");
+                      if (onLogout) onLogout();
+                    }
+                  }}
+                >
+                  Request Data Erasure
+                </Btn>
+                <Btn
+                  variant="red"
+                  style={{ width: "100%", fontSize: 13 }}
+                  onClick={() => setShowDelete(true)}
+                >
+                  Delete Account
+                </Btn>
+              </div>
             ) : (
               <div
                 style={{

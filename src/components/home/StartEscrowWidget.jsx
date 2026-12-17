@@ -49,7 +49,7 @@ export default function StartEscrowWidget({ onSignup }) {
               marginBottom: 10,
             }}
           >
-            START AN ESCROW
+            START A TRANSACTION
           </div>
 
           <div
@@ -101,7 +101,7 @@ export default function StartEscrowWidget({ onSignup }) {
                 <div
                   style={{ fontSize: 16, fontWeight: 700, color: "#046D22" }}
                 >
-                  Your payment stays protected
+                  Milestone-based funding
                 </div>
                 <div
                   style={{
@@ -111,8 +111,8 @@ export default function StartEscrowWidget({ onSignup }) {
                     marginTop: 2,
                   }}
                 >
-                  Funds are held securely in escrow and released only when the
-                  work is approved or the dispute is resolved.
+                  Funds are verified through our payment partner and released
+                  only when the work is approved or a dispute is resolved.
                 </div>
               </div>
             </div>

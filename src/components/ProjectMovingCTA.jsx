@@ -157,7 +157,7 @@ export default function ProjectMovingCTA({ onSignup }) {
                 e.currentTarget.style.background = "#2ee068";
               }}
             >
-              <span>Start an Escrow</span>
+              <span>Start a Transaction</span>
               <LuMoveRight size={20} style={{ paddingTop: "2px" }} />
             </button>
           </div>

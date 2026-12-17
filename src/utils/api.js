@@ -142,7 +142,31 @@ async function requestMultipart(method, path, formData) {
 
 // ─── Core fetch wrapper ──────────────────────────────────────────
 
-async function request(method, path, body, auth = true) {
+async function tryRefreshSession() {
+  const refreshToken = sessionStorage.getItem("vp_refresh_token");
+  if (!refreshToken) return false;
+  try {
+    const res = await fetch(`${BASE}/auth/refresh`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ refreshToken }),
+    });
+    if (!res.ok) return false;
+    const json = await res.json().catch(() => ({}));
+    if (json.token) {
+      sessionStorage.setItem("vp_token", json.token);
+      if (json.refreshToken) {
+        sessionStorage.setItem("vp_refresh_token", json.refreshToken);
+      }
+      return true;
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+async function request(method, path, body, auth = true, _retried = false) {
   const headers = {
     "Content-Type": "application/json",
   };
@@ -164,8 +188,11 @@ async function request(method, path, body, auth = true) {
 
     const json = await res.json().catch(() => ({}));
 
-    // Session expired
+    // Session expired — attempt one silent rotating refresh before redirecting
     if (res.status === 401 && auth) {
+      if (!_retried && (await tryRefreshSession())) {
+        return request(method, path, body, auth, true);
+      }
       clearToken();
 
       sessionStorage.setItem("vp_page", "login");
@@ -226,8 +253,41 @@ const post = (path, body, auth) =>
 const patch = (path, body, auth) =>
   request("PATCH", path, body, auth);
 
+const put = (path, body, auth) =>
+  request("PUT", path, body, auth);
+
 const del = (path, auth) =>
   request("DELETE", path, null, auth);
+
+async function downloadFile(method, path, body, filename) {
+  const headers = {};
+  if (body) headers["Content-Type"] = "application/json";
+  const token = sessionStorage.getItem("vp_token");
+  if (token) headers["Authorization"] = `Bearer ${token}`;
+  try {
+    const res = await fetch(`${BASE}${path}`, {
+      method,
+      headers,
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    if (!res.ok) {
+      const json = await res.json().catch(() => ({}));
+      return { error: formatApiErrorMessage(json, `Download failed (${res.status})`) };
+    }
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    return { error: null };
+  } catch (err) {
+    return { error: err instanceof Error ? err.message : "Download failed" };
+  }
+}
 
 // ─── Token helpers ───────────────────────────────────────────────
 export function saveToken(token) {
@@ -235,6 +295,7 @@ export function saveToken(token) {
 }
 export function clearToken() {
   sessionStorage.removeItem("vp_token");
+  sessionStorage.removeItem("vp_refresh_token");
   sessionStorage.removeItem("vp_user");
   sessionStorage.removeItem("vp_page");
 }
@@ -248,12 +309,17 @@ export const auth = {
       false
     ),
 
-  login: (email, password) =>
-    post(
+  login: async (email, password) => {
+    const res = await post(
       "/auth/login",
       { email, password },
       false
-    ),
+    );
+    if (res?.data?.refreshToken) {
+      sessionStorage.setItem("vp_refresh_token", res.data.refreshToken);
+    }
+    return res;
+  },
 
   verifyOTP: (userId, code) =>
     post(
@@ -875,3 +941,172 @@ export function connectNotificationStream(
 
   return eventSource;
 }
+
+// ─── PHASE 1-4 PLATFORM APIS (/api/platform*) ────────────────────
+
+export const platform = {
+  // Phase 1: Corridors, TOTP, Organisations, Fees, Invitations, Agreements, Messages
+  getCorridors: () => get("/platform/corridors", false),
+  getTotpStatus: () => get("/platform/mfa/totp/status"),
+  enrollTotp: () => post("/platform/mfa/totp/enroll", {}),
+  verifyTotp: (code) => post("/platform/mfa/totp/verify", { code }),
+  listOrganisations: () => get("/platform/organisations"),
+  createOrganisation: (payload) => post("/platform/organisations", payload),
+  addOrganisationMember: (orgId, payload) =>
+    post(`/platform/organisations/${orgId}/members`, payload),
+  quoteFees: (payload) => post("/platform/fees/quote", payload),
+  listInvitations: (txId) => get(`/platform/invitations/transaction/${txId}`),
+  createInvitation: (payload) => post("/platform/invitations", payload),
+  acceptInvitation: (token) => post("/platform/invitations/accept", { token }),
+  revokeInvitation: (id) => post(`/platform/invitations/${id}/revoke`, {}),
+  createAgreementVersion: (payload) => post("/platform/agreements", payload),
+  acceptAgreementVersion: (id, payload) =>
+    post(`/platform/agreements/${id}/accept`, payload),
+  getAgreementHistory: (txId) => get(`/platform/agreements/transaction/${txId}`),
+  downloadAgreementPdf: (versionId) =>
+    downloadFile(
+      "GET",
+      `/platform/agreements/${versionId}/pdf`,
+      null,
+      `lumbrr-agreement-v${versionId}.pdf`
+    ),
+  postMessage: (payload) => post("/platform/messages", payload),
+  listMessages: (txId) => get(`/platform/messages/transaction/${txId}`),
+
+  // Phase 1 Ops
+  getAuditLogs: (params = {}) => {
+    const qs = new URLSearchParams(
+      Object.entries(params).filter(([, v]) => v !== "" && v != null)
+    ).toString();
+    return get(`/platform/ops/audit-logs${qs ? `?${qs}` : ""}`);
+  },
+  verifyAuditChain: () => get("/platform/ops/audit-logs/verify"),
+  listApprovals: (status = "pending") =>
+    get(`/platform/ops/approvals?status=${encodeURIComponent(status)}`),
+  decideApproval: (id, decision, reason) =>
+    post(`/platform/ops/approvals/${id}/decide`, { decision, reason }),
+  listFeePolicies: () => get("/platform/ops/fee-policies"),
+  proposeFeePolicy: (payload) => post("/platform/ops/fee-policies/propose", payload),
+  verifyLedgerChain: () => get("/platform/ops/ledger/verify"),
+  listReconciliationCases: (status = "open") =>
+    get(`/platform/ops/reconciliation?status=${encodeURIComponent(status)}`),
+  runReconciliation: (payload) => post("/platform/ops/reconciliation/run", payload),
+  getStuckTransactions: (slaDays = 5) =>
+    get(`/platform/ops/stuck-transactions?sla_days=${slaDays}`),
+  listSettlements: (status = "all") =>
+    get(`/platform/ops/settlements?status=${encodeURIComponent(status)}`),
+  listWebhookDlq: (status = "open") =>
+    get(`/platform/ops/webhook-dlq?status=${encodeURIComponent(status)}`),
+  replayWebhookDlq: (id, note) =>
+    post(`/platform/ops/webhook-dlq/${id}/replay`, { note }),
+  getExecutiveMetrics: () => get("/platform/ops/metrics/executive"),
+  listStaffUsers: () => get("/platform/ops/staff"),
+  updateStaffRole: (userId, role, reason) =>
+    patch(`/platform/ops/staff/${userId}/role`, { role, reason }),
+  supportViewAs: (userId, justification) =>
+    post(`/platform/ops/support/impersonate/${userId}`, { justification }),
+  listNotificationLogs: (limit = 40) =>
+    get(`/platform/ops/notifications/logs?limit=${limit}`),
+  downloadDsarExport: () =>
+    downloadFile("GET", "/platform/privacy/export", null, "lumbrr-dsar-data-export.json"),
+  requestPrivacyDeletion: (reason) =>
+    post("/platform/privacy/delete-request", { reason }),
+
+  // Phase 2: Retainers, Agreement Intelligence, PDF Certs, Disputes, Trust, Ops v2
+  getTrustFormula: () => get("/platform/v2/trust/formula", false),
+  listRetainers: () => get("/platform/v2/retainers"),
+  createRetainer: (payload) => post("/platform/v2/retainers", payload),
+  updateRetainerStatus: (id, status, reason) =>
+    patch(`/platform/v2/retainers/${id}/status`, { status, reason }),
+  checkAgreementRules: (content) =>
+    post("/platform/v2/agreements/check-rules", { content }),
+  redlineAgreements: (previous, next) =>
+    post("/platform/v2/agreements/redline", { previous, next }),
+  issueMilestoneCertificate: (milestoneId, payload) =>
+    post(`/platform/v2/milestones/${milestoneId}/certificate`, payload),
+  downloadMilestoneCertificatePdf: (milestoneId, payload) =>
+    downloadFile(
+      "POST",
+      `/platform/v2/milestones/${milestoneId}/certificate?format=pdf`,
+      payload,
+      `lumbrr-milestone-${milestoneId}-certificate.pdf`
+    ),
+  appendDisputeEvidence: (disputeId, payload) =>
+    post(`/platform/v2/disputes/${disputeId}/evidence`, payload),
+  listDisputeEvidence: (disputeId) =>
+    get(`/platform/v2/disputes/${disputeId}/evidence`),
+  fileDisputeAppeal: (disputeId, payload) =>
+    post(`/platform/v2/disputes/${disputeId}/appeal`, payload),
+  getProviderTrustProfile: (userId) => get(`/platform/v2/trust/provider/${userId}`),
+  fileSuspensionAppeal: (payload) =>
+    post("/platform/v2/trust/suspension-appeal", payload),
+
+  // Phase 2 Ops
+  evaluateRisk: (payload) => post("/platform/v2/ops/risk/evaluate", payload),
+  listRefunds: (status = "pending_approval") =>
+    get(`/platform/v2/ops/refunds?status=${encodeURIComponent(status)}`),
+  createRefundRequest: (payload) => post("/platform/v2/ops/refunds", payload),
+  executeRefund: (id) => post(`/platform/v2/ops/refunds/${id}/execute`, {}),
+  resolveReconciliationCase: (id, reason_code) =>
+    post(`/platform/v2/ops/reconciliation/${id}/resolve`, { reason_code }),
+  listComplianceCases: (status = "open") =>
+    get(`/platform/v2/ops/compliance/cases?status=${encodeURIComponent(status)}`),
+  openComplianceCase: (payload) => post("/platform/v2/ops/compliance/cases", payload),
+  liftComplianceHold: (id, resolution_note) =>
+    post(`/platform/v2/ops/compliance/cases/${id}/lift`, { resolution_note }),
+  inspectComms: (txId, justification) =>
+    post(`/platform/v2/ops/comms/transaction/${txId}/inspect`, { justification }),
+  decideDisputeAppeal: (appealId, payload) =>
+    post(`/platform/v2/ops/disputes/appeals/${appealId}/decide`, payload),
+  listSlaBreachedDisputes: (slaDays = 10) =>
+    get(`/platform/v2/ops/disputes/sla-breaches?sla_days=${slaDays}`),
+
+  // Phase 3: AI Gateway, Provider Directory, Shortlist, Partial Approvals, E-Sign, Meetings
+  aiAdvisory: (payload) => post("/platform/v3/ai/advisory", payload),
+  aiFeedback: (payload) => post("/platform/v3/ai/feedback", payload),
+  getAiBudget: (feature = "all") =>
+    get(`/platform/v3/ai/budget?feature=${encodeURIComponent(feature)}`),
+  upsertProviderProfile: (payload) => put("/platform/v3/directory/profile", payload),
+  searchProviders: (params = {}) => {
+    const qs = new URLSearchParams(
+      Object.entries(params).filter(([, v]) => v !== "" && v != null)
+    ).toString();
+    return get(`/platform/v3/directory/providers${qs ? `?${qs}` : ""}`);
+  },
+  addToShortlist: (provider_id, note) =>
+    post("/platform/v3/directory/shortlist", { provider_id, note }),
+  listShortlist: () => get("/platform/v3/directory/shortlist"),
+  calculatePartialApproval: (payload) =>
+    post("/platform/v3/milestones/partial-approval/calculate", payload),
+  createFundingTranches: (payload) =>
+    post("/platform/v3/funding/partial-tranches", payload),
+  createEsignEnvelope: (payload) => post("/platform/v3/agreements/esign", payload),
+  saveMeetingNotes: (payload) => post("/platform/v3/meetings/notes", payload),
+
+  // Phase 4: Enterprise, SSO/SCIM, Timesheets, Global Markets
+  listDepartments: (orgId) => get(`/platform/v4/enterprise/${orgId}/departments`),
+  createDepartment: (payload) => post("/platform/v4/enterprise/departments", payload),
+  checkSpendPolicy: (payload) => post("/platform/v4/enterprise/spend-check", payload),
+  setOrgVendorStatus: (payload) => put("/platform/v4/enterprise/vendors", payload),
+  listPurchaseOrders: (orgId) => get(`/platform/v4/enterprise/${orgId}/purchase-orders`),
+  createPurchaseOrder: (payload) =>
+    post("/platform/v4/enterprise/purchase-orders", payload),
+  downloadSpendReportCsv: (orgId) =>
+    downloadFile(
+      "GET",
+      `/platform/v4/enterprise/${orgId}/spend-report.csv`,
+      null,
+      `org-${orgId}-spend-report.csv`
+    ),
+  upsertSsoConfig: (payload) => put("/platform/v4/enterprise/sso", payload),
+  provisionScimMember: (payload) =>
+    post("/platform/v4/enterprise/scim/provision", payload),
+  deprovisionScimMember: (payload) =>
+    post("/platform/v4/enterprise/scim/deprovision", payload),
+  listTimesheets: () => get("/platform/v4/timesheets"),
+  submitTimesheet: (payload) => post("/platform/v4/timesheets", payload),
+  reviewTimesheet: (id, decision, note) =>
+    post(`/platform/v4/timesheets/${id}/review`, { decision, note }),
+  listMarkets: () => get("/platform/v4/markets"),
+  upsertMarketConfig: (payload) => put("/platform/v4/ops/markets", payload),
+};

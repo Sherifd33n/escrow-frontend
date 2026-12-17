@@ -57,7 +57,7 @@ const ForgotPasswordPage=({navigate})=>{
           )}
         </div>
         <p style={{textAlign:"center",marginTop:16,fontSize:11.5,color:"#75777f",lineHeight:1.6}}>
-          Escrow uses bank-grade encryption to protect your account and financial transactions.
+          Lumbrr uses strong encryption to safeguard your account and transaction records.
         </p>
       </div>
     </AuthShell>

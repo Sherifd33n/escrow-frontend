@@ -139,7 +139,7 @@ export default function DisputeResolveModal({
                 Final Dispute Resolution
               </h3>
               <div style={{ fontSize: 12, color: T.gray500, marginTop: 1 }}>
-                Dispute #{dispute?.id} • Escrow: ${escrowBal.toLocaleString()}
+                Dispute #{dispute?.id} • Funded: ${escrowBal.toLocaleString()}
               </div>
             </div>
           </div>
@@ -444,7 +444,7 @@ export default function DisputeResolveModal({
                   <span className="msym" style={{ fontSize: 16 }}>
                     check
                   </span>
-                  Confirm & Settle Escrow
+                  Confirm & Settle Dispute
                 </>
               )}
             </Btn>

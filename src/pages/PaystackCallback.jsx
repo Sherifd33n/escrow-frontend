@@ -367,7 +367,7 @@ export default function PaystackCallback({ navigate }) {
 
       {/* Footer hint */}
       <div style={{ marginTop: 24, fontSize: 12, color: "rgba(255,255,255,0.4)", textAlign: "center" }}>
-        Protected by 256-bit SSL Encryption &bull; Escrow Platform Paystack Gateway
+        256-bit SSL Encryption &bull; Lumbrr Paystack Gateway
       </div>
     </div>
   );

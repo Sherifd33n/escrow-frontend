@@ -7,10 +7,10 @@ self.addEventListener("push", (event) => {
   if (!event.data) return;
 
   let payload = {
-    title: "Escrow Platform Notification",
+    title: "Lumbrr Notification",
     body: "You have a new update.",
-    icon: "/favicon.svg",
-    badge: "/favicon.svg",
+    icon: "/logo4.png",
+    badge: "/logo4.png",
     data: { url: "/dashboard" },
   };
 
@@ -22,8 +22,8 @@ self.addEventListener("push", (event) => {
 
   const options = {
     body: payload.body || payload.message || "New notification received",
-    icon: payload.icon || "/favicon.svg",
-    badge: payload.badge || "/favicon.svg",
+    icon: payload.icon || "/logo4.png",
+    badge: payload.badge || "/logo4.png",
     vibrate: [100, 50, 100],
     data: payload.data || { url: "/dashboard" },
     actions: [
@@ -33,7 +33,7 @@ self.addEventListener("push", (event) => {
   };
 
   event.waitUntil(
-    self.registration.showNotification(payload.title || "Escrow Platform", options)
+    self.registration.showNotification(payload.title || "Lumbrr", options)
   );
 });
 

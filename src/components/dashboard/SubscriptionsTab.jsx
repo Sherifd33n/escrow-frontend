@@ -164,9 +164,9 @@ function PaymentCard({ payment, onPay, optimisticStatuses = {} }) {
                       overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{m.label}</div>
                     <div style={{fontSize:11,color:"#75777f",marginTop:2,display:"flex",alignItems:"center",gap:6,flexWrap:"wrap"}}>
                       {m.is_funded ? (
-                        <span style={{fontWeight:600,color:"#006c47"}}>✓ Funded into Escrow</span>
+                        <span style={{fontWeight:600,color:"#006c47"}}>✓ Funded</span>
                       ) : (
-                        <span style={{fontWeight:600,color:"#b45309"}}>⚠️ Unfunded in Escrow</span>
+                        <span style={{fontWeight:600,color:"#b45309"}}>⚠️ Unfunded</span>
                       )}
                       {m.status && !["paid", "pending", "upcoming", "due"].includes(m.status) && (
                         <span style={{fontWeight:600,color:mc.color}}>· Deliverable: {mc.label}</span>
@@ -310,7 +310,7 @@ export default function SubscriptionsTab({ user, navigate, payments = [], onPaym
                 </div>
                 <div style={{fontSize:12,color:"#75777f",marginTop:6,display:"flex",alignItems:"center",gap:4}}>
                   <span className="msym" style={{fontSize:14}}>lock</span>
-                  Held securely in escrow until delivery approved
+                  Allocated until delivery is approved
                 </div>
               </div>
               <div style={{display:"flex",gap:10}}>
@@ -324,7 +324,7 @@ export default function SubscriptionsTab({ user, navigate, payments = [], onPaym
                   style={{flex:2,height:46,borderRadius:10,border:"none",
                     background:"#001637",color:"#fff",fontWeight:700,fontSize:14,cursor:"pointer",
                     fontFamily:"'Inter',sans-serif",display:"flex",alignItems:"center",justifyContent:"center",gap:8}}>
-                  <span className="msym" style={{fontSize:18}}>lock</span>Pay into Escrow
+                  <span className="msym" style={{fontSize:18}}>lock</span>Fund Milestone
                 </button>
               </div>
             </div>

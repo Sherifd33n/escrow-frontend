@@ -334,18 +334,23 @@ const WalletTab = ({ user, balance, onBalanceChange, activeTxs = [] }) => {
 
 
   const handleTransfer = async () => {
-    const amt = parseFloat(txAmt);
-    if (!amt || amt <= 0)
+    const amtNgn = parseFloat(txAmt);
+    if (!amtNgn || amtNgn <= 0)
       return showToast("Please enter a valid amount.", "error");
+    const amtUsd = Number((amtNgn / usdToNgn).toFixed(2));
+    if (amtUsd <= 0)
+      return showToast("Amount is too small to transfer.", "error");
     if (!txTo) return showToast("Recipient email is required.", "error");
     setLd(true);
-    const { error } = await wallet.transfer(amt, txTo, txNote);
+    const { error } = await wallet.transfer(amtUsd, txTo, txNote);
     setLd(false);
     if (error) {
       showToast(error, "error");
       return;
     }
-    showToast(`$${amt.toLocaleString()} sent to ${txTo}.`);
+    showToast(
+      `₦${amtNgn.toLocaleString()} ($${amtUsd.toLocaleString("en", { minimumFractionDigits: 2 })}) sent to ${txTo}.`,
+    );
     loadWalletData();
     setSection("overview");
     setTxAmt("");
@@ -531,7 +536,7 @@ const WalletTab = ({ user, balance, onBalanceChange, activeTxs = [] }) => {
               <span className="msym" style={{ fontSize: 14 }}>
                 account_balance_wallet
               </span>
-              Escrow Wallet &bull; {user?.name || "User"}
+              Lumbrr Wallet &bull; {user?.name || "User"}
             </div>
           </div>
           <div style={{ textAlign: "right" }}>
@@ -543,7 +548,7 @@ const WalletTab = ({ user, balance, onBalanceChange, activeTxs = [] }) => {
                 marginBottom: 4,
               }}
             >
-              Escrow Protected
+              Active Funded Balance
             </div>
             {(() => {
               const trulyActive = (activeTxs || []).filter(
@@ -1271,7 +1276,7 @@ const WalletTab = ({ user, balance, onBalanceChange, activeTxs = [] }) => {
                 verified_user
               </span>
               <div>
-                Secured by <strong>Paystack</strong>. You will be redirected to complete payment securely.
+                Processed by <strong>Paystack</strong>. You will be redirected to complete payment.
               </div>
             </div>
 
@@ -1352,7 +1357,7 @@ const WalletTab = ({ user, balance, onBalanceChange, activeTxs = [] }) => {
                   margin: "0 auto 20px",
                 }}
               >
-                As a vendor, you receive payments from clients via escrow. To
+                As a vendor, you receive milestone payments from clients through Lumbrr. To
                 move funds out, use <strong>Withdraw to Bank</strong> instead.
               </p>
               <Btn variant="accent" onClick={() => setSection("withdraw")}>
@@ -1397,14 +1402,14 @@ const WalletTab = ({ user, balance, onBalanceChange, activeTxs = [] }) => {
                     Transfer to Vendor
                   </div>
                   <div style={{ fontSize: 12.5, color: T.gray500 }}>
-                    Send funds from your wallet directly to a vendor on Escrow
+                    Send funds from your wallet directly to a vendor on Lumbrr
                   </div>
                 </div>
               </div>
               <div
                 style={{ display: "flex", flexDirection: "column", gap: 14 }}
               >
-                <InputField label="Recipient Email / Escrow ID" req>
+                <InputField label="Recipient Email / Lumbrr ID" req>
                   <input
                     style={fs}
                     placeholder="vendor@email.com"
@@ -1412,7 +1417,7 @@ const WalletTab = ({ user, balance, onBalanceChange, activeTxs = [] }) => {
                     onChange={(e) => setTxTo(e.target.value)}
                   />
                 </InputField>
-                <InputField label="Amount (USD)" req>
+                <InputField label="Amount (NGN)" req>
                   <div style={{ position: "relative" }}>
                     <span
                       style={{
@@ -1420,16 +1425,17 @@ const WalletTab = ({ user, balance, onBalanceChange, activeTxs = [] }) => {
                         left: 14,
                         top: "50%",
                         transform: "translateY(-50%)",
-                        fontSize: 14,
+                        fontSize: 15,
                         fontWeight: 700,
                         color: T.gray600,
                       }}
                     >
-                      $
+                      ₦
                     </span>
                     <input
-                      style={{ ...fs, paddingLeft: 28 }}
+                      style={{ ...fs, paddingLeft: 32 }}
                       type="number"
+                      inputMode="decimal"
                       min="0"
                       placeholder="0.00"
                       value={txAmt}
@@ -1438,9 +1444,55 @@ const WalletTab = ({ user, balance, onBalanceChange, activeTxs = [] }) => {
                         setTxAmt(val);
                       }}
                     />
-
                   </div>
+                  {txAmt && parseFloat(txAmt) > 0 && (
+                    <div
+                      style={{
+                        fontSize: 12,
+                        color: T.gray500,
+                        marginTop: 4,
+                        paddingLeft: 2,
+                      }}
+                    >
+                      Estimated Transfer:{" "}
+                      <strong>
+                        $
+                        {(parseFloat(txAmt) / usdToNgn).toLocaleString("en", {
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2,
+                        })}{" "}
+                        USD
+                      </strong>{" "}
+                      (@ ₦{usdToNgn.toLocaleString()}/$)
+                    </div>
+                  )}
                 </InputField>
+
+                <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+                  {[5000, 10000, 25000, 50000].map((a) => (
+                    <button
+                      key={a}
+                      type="button"
+                      onClick={() => setTxAmt(String(a))}
+                      style={{
+                        flex: 1,
+                        padding: "9px 0",
+                        border: `1.5px solid ${txAmt === String(a) ? "#8b5cf6" : T.gray100}`,
+                        borderRadius: 8,
+                        background: txAmt === String(a) ? "#f5f3ff" : T.white,
+                        cursor: "pointer",
+                        fontSize: 13,
+                        fontWeight: 700,
+                        color: txAmt === String(a) ? "#7c3aed" : T.gray700,
+                        minWidth: 70,
+                        transition: "all .15s",
+                      }}
+                    >
+                      ₦{a.toLocaleString()}
+                    </button>
+                  ))}
+                </div>
+
                 <InputField label="Note (optional)">
                   <input
                     style={fs}
@@ -1466,8 +1518,11 @@ const WalletTab = ({ user, balance, onBalanceChange, activeTxs = [] }) => {
                     $
                     {Math.max(
                       0,
-                      balance - (parseFloat(txAmt) || 0),
-                    ).toLocaleString("en", { minimumFractionDigits: 2 })}
+                      balance - (parseFloat(txAmt) || 0) / usdToNgn,
+                    ).toLocaleString("en", {
+                      minimumFractionDigits: 2,
+                      maximumFractionDigits: 2,
+                    })}
                   </span>
                   <div style={{ fontSize: 12, marginTop: 3, color: T.gray400 }}>
                     No transfer fee for wallet-to-wallet payments.
@@ -2120,7 +2175,7 @@ const WalletTab = ({ user, balance, onBalanceChange, activeTxs = [] }) => {
                     verified_user
                   </span>
                   <div>
-                    Secured by <strong>Paystack</strong>. PCI-DSS compliant. You will be redirected to complete payment.
+                    Processed by <strong>Paystack</strong> (PCI-DSS compliant). You will be redirected to complete payment.
                   </div>
                 </div>
 

@@ -88,7 +88,7 @@ export default function Hero({ onSignup }) {
               <span>
                 <Sparkles size={16} strokeWidth={2} />
               </span>{" "}
-              AI DISPUTE RESOLUTION | ESCROW FOR TECHNOLOGY
+              AI DISPUTE ASSISTANCE | TRANSACTION INFRASTRUCTURE
             </div>
 
             {/* Main Headline */}
@@ -102,7 +102,7 @@ export default function Hero({ onSignup }) {
                 marginBottom: 15,
               }}
             >
-              The escrow infrastructure for technology services.
+              The transaction infrastructure for technology services.
             </h1>
 
             {/* Subtitle */}
@@ -116,9 +116,9 @@ export default function Hero({ onSignup }) {
                 letterSpacing: 0.5,
               }}
             >
-              Secure every technology transaction with protected payments and
-              AI-powered dispute resolution, giving clients and providers
-              confidence from project start to final delivery.
+              Secure every technology transaction with milestone-based payments
+              and AI-assisted dispute resolution, giving clients and providers
+              clarity from project start to final delivery.
             </p>
 
             {/* Action Buttons */}
@@ -207,33 +207,33 @@ export default function Hero({ onSignup }) {
               {[
                 {
                   icon: LuShieldCheck,
-                  title: "Funds held securely",
-                  desc: "Payments remain protected in escrow until the agreed resolution.",
+                  title: "Milestone-based funding",
+                  desc: "Funds are verified through our payment partner and released only upon milestone approval.",
                 },
                 {
                   icon: LuUsersRound,
                   title: "KYC verified parties",
-                  desc: "Every client and provider is verified for your protection.",
+                  desc: "Clients and providers complete identity verification to strengthen transaction trust.",
                 },
                 {
                   icon: LuLockKeyhole,
-                  title: "Chargeback protection",
-                  desc: "Added protection against payment disputes and reversals.",
+                  title: "Evidence-backed records",
+                  desc: "Timestamped agreements, submissions, and approvals for every milestone.",
                 },
                 {
                   icon: GiSparkles,
                   title: "AI dispute assessment",
-                  desc: "Key evidence is reviewed when disputes arise.",
+                  desc: "Key evidence is organised and reviewed when disputes arise.",
                 },
                 {
                   icon: SlEarphonesAlt,
-                  title: "24/7 human support",
-                  desc: "Real humans ready to help any time, any day.",
+                  title: "Human review support",
+                  desc: "Real people review complex cases and final dispute decisions.",
                 },
                 {
                   icon: LuLandmark,
-                  title: "Fully Licensed",
-                  desc: "Licensed and bonded under financial regulations, with regular independent audits.",
+                  title: "Auditable settlement",
+                  desc: "Structured agreements, clear fee disclosures, and transparent transaction records.",
                 },
               ].map((f) => {
                 const Icon = f.icon;

@@ -157,7 +157,7 @@ const DisputeModal = ({ tx, onClose, onSubmit }) => {
       } else {
         setSumm(
           `A dispute has been filed for "${tx.title}". The client reports: ${reason.toLowerCase()}. ` +
-          `Both parties have been notified and escrow funds are now frozen. ` +
+          `Both parties have been notified and disputed funds are now on hold. ` +
           `A Dispute Resolution Officer will review all communications, evidence images, and deliverables to issue a binding decision within 5 business days.`
         );
         setDone(true);
@@ -305,7 +305,7 @@ const DisputeModal = ({ tx, onClose, onSubmit }) => {
             <>
               <div style={{ background:"#fef2f2", border:"1px solid #fecaca", borderRadius:10, padding:"12px 14px", fontSize:13, color:"#991b1b", lineHeight:1.65, marginBottom:20 }}>
                 <span className="msym" style={{ fontSize:14, verticalAlign:"middle", marginRight:6 }}>warning</span>
-                Filing a dispute freezes escrow funds and notifies the other party.
+                Filing a dispute places funds on hold and notifies the other party.
               </div>
 
               <div style={{ display:"flex", flexDirection:"column", gap:16 }}>

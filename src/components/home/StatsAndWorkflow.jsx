@@ -17,7 +17,7 @@ export default function StatsAndWorkflow({ onSignup }) {
     {
       n: "02",
       title: "Contract Generation",
-      desc: "AI automatically drafts a binding escrow contract covering deliverables, timelines, revision rounds, and dispute terms.",
+      desc: "AI drafts a structured project agreement covering deliverables, timelines, revision rounds, and dispute terms for both parties to review.",
       badge: "AI Contract",
       color: "#880FD9",
       bg: "#880FD924",
@@ -26,13 +26,13 @@ export default function StatsAndWorkflow({ onSignup }) {
     },
     {
       n: "03",
-      title: "Escrow Funding",
-      desc: "Client deposits the agreed amount into escrow. Funds are held in a regulated trust account and the provider is notified to begin work.",
-      badge: "Protected",
+      title: "Verified Funding",
+      desc: "Client funds the agreed amount through our payment partner. Once verified, the provider is notified to begin work.",
+      badge: "Funded",
       color: "#47E05C",
       bg: "#47E05C24",
       who: "Client",
-      why: "Payment is secured before any work starts.",
+      why: "Funding is verified before any work starts.",
     },
     {
       n: "04",
@@ -77,12 +77,12 @@ export default function StatsAndWorkflow({ onSignup }) {
     {
       n: "08",
       title: "Payment Release",
-      desc: "On approval, funds are released instantly from escrow to the provider's account. Transaction is marked complete.",
+      desc: "On approval, payout instructions are sent to release milestone funds to the provider's account. Transaction is marked complete.",
       badge: "Paid",
       color: "#D61A62",
       bg: "#D61A6224",
-      who: "Escrow System",
-      why: "Fast, secure, and final payment.",
+      who: "Lumbrr Settlement",
+      why: "Clear, auditable, and final settlement.",
     },
     {
       n: "09",
@@ -91,7 +91,7 @@ export default function StatsAndWorkflow({ onSignup }) {
       badge: "AI Dispute",
       color: "#FB0D11",
       bg: "#FB0D1124",
-      who: "AI System / Escrow Specialists",
+      who: "AI Advisory / Dispute Specialists",
       why: "Fair, evidence-based outcomes for both parties.",
     },
   ];
@@ -122,10 +122,10 @@ export default function StatsAndWorkflow({ onSignup }) {
           }}
         >
           {[
-            ["5B+", "Total value protected"],
-            ["1.8M+", "Customers worldwide"],
+            ["100%", "Verified before work starts"],
+            ["9 Steps", "Structured lifecycle"],
             ["10", "Tech service categories"],
-            ["98.7%", "Dispute-free rate"],
+            ["Full", "Timestamped audit trail"],
           ].map(([val, lbl]) => (
             <div
               key={lbl}
@@ -172,7 +172,7 @@ export default function StatsAndWorkflow({ onSignup }) {
               marginBottom: 25,
             }}
           >
-            COMPLETE ESCROW WORKFLOW
+            COMPLETE TRANSACTION WORKFLOW
           </div>
           <h2
             style={{
@@ -196,7 +196,7 @@ export default function StatsAndWorkflow({ onSignup }) {
             }}
           >
             From project creation to payment release, every transaction is
-            structured, protected, and supported by intelligent oversight.
+            structured, auditable, and supported by intelligent oversight.
           </p>
         </div>
 

@@ -2,7 +2,7 @@ export default function ClientStoriesSection() {
   const stories = [
     {
       quote:
-        "“We used Escrow for a $40k backend build. The AI audit caught a missing API endpoint before we released payment. Worth every cent.”",
+        "“We used Lumbrr for a $40k backend build. The AI audit caught a missing API endpoint before we released payment. Worth every cent.”",
       author: "Tunde A.",
       role: "Startup CTO",
       initial: "T",
@@ -61,7 +61,7 @@ export default function ClientStoriesSection() {
             letterSpacing: 1.2,
           }}
         >
-          1.8M+ customers trust Escrow
+          Built for teams and technology professionals
         </h2>
 
         {/* Cards Grid */}

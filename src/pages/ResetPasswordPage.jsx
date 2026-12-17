@@ -56,7 +56,7 @@ const ResetPasswordPage = ({ token, navigate }) => {
                   <span className="msym" style={{ fontSize: 30, color: "#001637" }}>lock_reset</span>
                 </div>
                 <h1 style={{ fontFamily: "'Inter',sans-serif", fontSize: 22, fontWeight: 700, color: "#1b1b1e", marginBottom: 8 }}>Set New Password</h1>
-                <p style={{ fontSize: 13.5, color: "#44474e", lineHeight: 1.65 }}>Choose a strong password for your Escrow account.</p>
+                <p style={{ fontSize: 13.5, color: "#44474e", lineHeight: 1.65 }}>Choose a strong password for your Lumbrr account.</p>
               </div>
 
               <form onSubmit={sub} style={{ display: "flex", flexDirection: "column", gap: 18 }}>
@@ -145,7 +145,7 @@ const ResetPasswordPage = ({ token, navigate }) => {
 
         </div>
         <p style={{ textAlign: "center", marginTop: 16, fontSize: 11.5, color: "#75777f", lineHeight: 1.6 }}>
-          Escrow uses bank-grade encryption to protect your account and financial transactions.
+          Lumbrr uses strong encryption to safeguard your account and transaction records.
         </p>
       </div>
     </AuthShell>

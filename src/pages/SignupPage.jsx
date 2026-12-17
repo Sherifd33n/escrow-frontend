@@ -41,7 +41,7 @@ const SignupPage = ({ onSuccess, navigate }) => {
             <span className="msym" style={{fontSize:28,color:"#fff"}}>shield_lock</span>
           </div>
           <h1 style={{fontSize:28,fontWeight:700,color:"#001637",letterSpacing:"-.4px",marginBottom:6}}>Create account</h1>
-          <p style={{fontSize:14,color:"#44474e",lineHeight:1.6}}>Join the secure escrow platform for digital services</p>
+          <p style={{fontSize:14,color:"#44474e",lineHeight:1.6}}>Join Lumbrr for structured technology transactions</p>
         </div>
         <div className="auth-card">
           {done?(

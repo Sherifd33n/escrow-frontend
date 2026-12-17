@@ -28,7 +28,7 @@ const SplashScreen=({onDone})=>{
             </div>
           </div>
           <div style={{textAlign:"center"}}>
-            <h1 style={{fontSize:30,fontWeight:800,color:"#001637",letterSpacing:"-.4px",marginBottom:4}}><span style={{color:"#006c47"}}>Escrow</span></h1>
+            <h1 style={{fontSize:30,fontWeight:800,color:"#001637",letterSpacing:"-.4px",marginBottom:4}}><span style={{color:"#006c47"}}>Lumbrr</span></h1>
             <p style={{fontSize:11.5,fontWeight:600,color:"#75777f",letterSpacing:".2em",textTransform:"uppercase"}}>Institutional Trust</p>
           </div>
         </div>

@@ -7,24 +7,24 @@ export default function FAQSection() {
   const faqData = {
     General: [
       {
-        q: "What makes LUMBRR different from regular escrow?",
-        a: "LUMBRR combines secure escrow with AI-powered dispute resolution, with manual review available when needed.",
+        q: "What makes LUMBRR different from informal project payments?",
+        a: "LUMBRR combines structured milestone agreements, verified partner-handled funding, and AI-assisted dispute resolution with human review when needed.",
       },
       {
         q: "Can projects have multiple milestones?",
-        a: "Yes. Projects can be split into up to 10 milestones, each with its own scope, deliverable, and escrowed payment. AI audits each milestone independently before that milestone's funds release.",
+        a: "Yes. Projects can be split into up to 10 milestones, each with its own scope, deliverable, and dedicated payment allocation. AI can audit each milestone independently before funds are released.",
       },
       {
         q: "Is there a subscription required?",
-        a: "No. The Starter plan is free — you only pay escrow fees (1.25%–3.25%) on successful transactions. Pro ($29/mo) and Enterprise plans unlock unlimited transactions, all 7 AI features, reduced fees, and priority support.",
+        a: "No. You only pay transparent transaction fees on funded projects, with optional plans for teams that need advanced AI audits, reduced fees, and priority support.",
       },
       {
-        q: "How are escrow funds protected?",
-        a: "Funds are held securely in regulated, insured escrow accounts with bank-grade security and chargeback protection until the work is approved or the dispute is resolved.",
+        q: "How are transaction funds handled?",
+        a: "Client payments are processed and verified through our payment partner and tracked milestone by milestone until deliverables are approved or a dispute is resolved.",
       },
       {
-        q: "What are the 9 steps of the escrow workflow?",
-        a: "Project Creation → Contract Generation → Escrow Funding → Project Execution → Deliverable Submission → AI Audit → Approval / Revision Request → Payment Release → Dispute Resolution (if needed). Every step is tracked and timestamped.",
+        q: "What are the 9 steps of the transaction workflow?",
+        a: "Project Creation → Agreement Generation → Verified Funding → Project Execution → Deliverable Submission → AI Audit → Approval / Revision Request → Payment Release → Dispute Resolution (if needed). Every step is tracked and timestamped.",
       },
     ],
     Features: [
@@ -34,17 +34,17 @@ export default function FAQSection() {
       },
       {
         q: "What dispute resolution options exist?",
-        a: "You can use automated AI evaluation based on submitted evidence or request human escrow specialist review for complex edge cases.",
+        a: "You can use AI-assisted evidence evaluation or request human specialist review for complex edge cases.",
       },
       {
         q: "Can I invite external clients or providers?",
-        a: "Yes, you can generate secure invite links or email invites for any counterparty to join and sign the escrow agreement.",
+        a: "Yes, you can generate invite links or email invites for any counterparty to join and accept the project agreement.",
       },
     ],
     Resources: [
       {
         q: "Where can I read user guides and documentation?",
-        a: "Check out our comprehensive Help Center and Developer Docs for step-by-step guides, API references, and escrow best practices.",
+        a: "Check out our Help Center and Developer Docs for step-by-step guides, API references, and transaction best practices.",
       },
       {
         q: "Which payment methods and currencies are supported?",

@@ -11,7 +11,15 @@ export const CATS = [
   {id:"docs",     label:"Tech Docs",      color:"#64748b"},
 ];
 
-export const CURR = ["USD","GBP","EUR","AUD","CAD","NGN"];
+export const CURR = ["USD", "NGN", "GBP", "EUR", "CAD"];
+
+export const CURR_SYM = {
+  USD: "$",
+  NGN: "₦",
+  GBP: "£",
+  EUR: "€",
+  CAD: "CA$",
+};
 
 export const SCFG = {
   pending:    {label:"Awaiting Funds", dot:"#8b5cf6", bg:"#f5f3ff"},
@@ -58,8 +66,8 @@ export const SVCS = [
 export const NAV_ITEMS = [
   {label:"Platform",    ch:[{l:"How It Works",d:"9-step AI workflow"},{l:"Tech Categories",d:"10 service types"}]},
   {label:"AI Features", ch:[{l:"Scope Generator",d:"AI writes your scope"},{l:"Contract Generator",d:"Smart legal contracts"},{l:"Deliverable Auditor",d:"Technical audit engine"},{l:"Dispute Assistant",d:"AI-powered resolution"}]},
-  {label:"Business",    ch:[{l:"Enterprise",d:"Agency & multi-user"},{l:"Escrow API",d:"Full REST API"},{l:"White Label",d:"Your brand, our rails"},{l:"Become a Partner",d:"Revenue sharing"}]},
-  {label:"Pricing",     ch:[{l:"Subscription Plans",d:"Silver, Gold, Diamond"},{l:"Escrow Fees",d:"Transaction fee schedule"},{l:"AI Audit Fees",d:"Per-audit pricing"}]},
+  {label:"Business",    ch:[{l:"Enterprise",d:"Agency & multi-user"},{l:"Transactions API",d:"Full REST API"},{l:"White Label",d:"Your brand, our rails"},{l:"Become a Partner",d:"Revenue sharing"}]},
+  {label:"Pricing",     ch:[{l:"Subscription Plans",d:"Silver, Gold, Diamond"},{l:"Transaction Fees",d:"Transaction fee schedule"},{l:"AI Audit Fees",d:"Per-audit pricing"}]},
   {label:"Help",        ch:[{l:"Help Center",d:"Browse FAQs"},{l:"Contact Us",d:"Get in touch"},{l:"API Docs",d:"For developers"}]},
 ];
 
@@ -86,17 +94,17 @@ export const PLANS = [
     aiAudits: 2,
     kycLevel: 2,
     features: [
-      {icon:"lock",     label:"Up to $5,000 per escrow"},
+      {icon:"lock",     label:"Up to $5,000 per transaction"},
       {icon:"handshake",label:"3 active deals at once"},
       {icon:"smart_toy",label:"2 AI audits per month"},
       {icon:"badge",    label:"KYC Level 2 verification"},
-      {icon:"percent",  label:"3.5% escrow transaction fee"},
+      {icon:"percent",  label:"3.5% transaction fee"},
       {icon:"support_agent",label:"Email support (48h SLA)"},
       {icon:"history",  label:"6-month transaction history"},
       {icon:"gavel",    label:"Basic dispute resolution"},
     ],
     locked: [
-      "Priority dispute resolution","API access","White-label escrow","Multi-currency wallet","AI contract generation"
+      "Priority dispute resolution","API access","White-label portal","Multi-currency wallet","AI contract generation"
     ]
   },
   {
@@ -121,11 +129,11 @@ export const PLANS = [
     kycLevel: 3,
     popular: true,
     features: [
-      {icon:"lock",      label:"Up to $50,000 per escrow"},
+      {icon:"lock",      label:"Up to $50,000 per transaction"},
       {icon:"handshake", label:"15 active deals at once"},
       {icon:"smart_toy", label:"15 AI audits per month"},
       {icon:"badge",     label:"KYC Level 3 verification"},
-      {icon:"percent",   label:"2.5% escrow transaction fee"},
+      {icon:"percent",   label:"2.5% transaction fee"},
       {icon:"support_agent",label:"Priority support (12h SLA)"},
       {icon:"history",   label:"2-year transaction history"},
       {icon:"gavel",     label:"Priority dispute resolution"},
@@ -133,7 +141,7 @@ export const PLANS = [
       {icon:"currency_exchange",label:"Multi-currency wallet"},
     ],
     locked: [
-      "White-label escrow","Unlimited AI contract generation"
+      "White-label portal","Unlimited AI contract generation"
     ]
   },
   {
@@ -157,17 +165,17 @@ export const PLANS = [
     aiAudits: 999,
     kycLevel: 4,
     features: [
-      {icon:"all_inclusive",label:"Unlimited escrow amount"},
+      {icon:"all_inclusive",label:"Unlimited transaction amount"},
       {icon:"handshake",    label:"Unlimited active deals"},
       {icon:"smart_toy",    label:"Unlimited AI audits"},
       {icon:"badge",        label:"KYC Level 4 (Enterprise)"},
-      {icon:"percent",      label:"1.5% escrow transaction fee"},
+      {icon:"percent",      label:"1.5% transaction fee"},
       {icon:"support_agent",label:"Dedicated account manager"},
       {icon:"history",      label:"Unlimited transaction history"},
       {icon:"gavel",        label:"Instant dispute escalation"},
       {icon:"code",         label:"Unlimited API access"},
       {icon:"currency_exchange",label:"Multi-currency + crypto wallet"},
-      {icon:"branding_watermark",label:"White-label escrow portal"},
+      {icon:"branding_watermark",label:"White-label transaction portal"},
       {icon:"description",  label:"AI contract generation (∞)"},
     ],
     locked: []

@@ -144,7 +144,7 @@ export default function AIDisputeAnalysisCard({
   const verdictConfig = {
     buyer: {
       title: "Favours Buyer (Full Refund)",
-      subtitle: "AI recommends a 100% refund of the escrow balance to the buyer.",
+      subtitle: "AI recommends a 100% refund of the funded balance to the buyer.",
       bg: "#f0fdf4",
       border: "#86efac",
       textColor: "#166534",
@@ -153,7 +153,7 @@ export default function AIDisputeAnalysisCard({
     },
     seller: {
       title: "Favours Seller (Full Payout)",
-      subtitle: "AI recommends a 100% release of the escrow balance to the seller.",
+      subtitle: "AI recommends a 100% release of the funded balance to the seller.",
       bg: "#f5f3ff",
       border: "#c4b5fd",
       textColor: "#4338ca",
@@ -227,12 +227,15 @@ export default function AIDisputeAnalysisCard({
             </span>
           </div>
           <div>
-            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
               <h3 style={{ fontSize: 16, fontWeight: 700, color: T.primary, margin: 0 }}>
-                AI Dispute Resolution Arbitrator
+                AI Dispute Case Assistant
               </h3>
               <Badge color="#4f46e5">
                 v{activeAnalysis.analysis_version || 1}
+              </Badge>
+              <Badge color="#b45309">
+                AI-generated, advisory
               </Badge>
             </div>
             <div style={{ fontSize: 12, color: T.gray400, marginTop: 2 }}>
