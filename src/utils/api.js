@@ -1,4 +1,4 @@
-
+ 
 function getApiBase() {
   const envUrl =
     import.meta.env.VITE_API_URL ||
@@ -1109,4 +1109,10 @@ export const platform = {
     post(`/platform/v4/timesheets/${id}/review`, { decision, note }),
   listMarkets: () => get("/platform/v4/markets"),
   upsertMarketConfig: (payload) => put("/platform/v4/ops/markets", payload),
+};
+
+//---- contact form in public page -----------
+
+export const contactApi = {
+  send: (formData) => request("POST", "/contact", formData, false),
 };

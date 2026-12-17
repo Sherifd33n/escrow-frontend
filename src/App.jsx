@@ -17,6 +17,11 @@ import ServicesPage from "./pages/servicesPage";
 // import SubscriptionPage from "./pages/SubscriptionPage";
 import AdminPanel from "./components/dashboard/AdminPanel";
 import PaystackCallback from "./pages/PaystackCallback";
+import ContactPage from "./pages/ContactPage";
+import DescriptSection from "./components/DescriptSection";
+import HowItWorksPage from "./pages/HowItWorksPage";
+import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
+import TermsPage from "./pages/TermsPage";
 
 const TRANSIENT = ["splash", "otp"];
 
@@ -216,6 +221,34 @@ export default function App() {
       {page === "splash" && <SplashScreen onDone={() => navigate("home")} />}
       {page === "home" && (
         <HomePage navigate={navigate} user={user} onLogout={onLogout} />
+      )}
+      {page === "contact" && (
+        <ContactPage
+          onSuccess={onLoginSuccess}
+          setPendingUser={setPendingUser}
+          navigate={navigate}
+        />
+      )}
+      {page === "how-it-works" && (
+        <HowItWorksPage
+          onSuccess={onLoginSuccess}
+          setPendingUser={setPendingUser}
+          navigate={navigate}
+        />
+      )}
+      {page === "privacy-policy" && (
+        <PrivacyPolicyPage
+          onSuccess={onLoginSuccess}
+          setPendingUser={setPendingUser}
+          navigate={navigate}
+        />
+      )}
+      {page === "terms-condition" && (
+        <TermsPage
+          onSuccess={onLoginSuccess}
+          setPendingUser={setPendingUser}
+          navigate={navigate}
+        />
       )}
       {page === "login" && (
         <LoginPage
