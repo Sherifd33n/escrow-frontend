@@ -1,4 +1,4 @@
-
+ 
 function getApiBase() {
   const envUrl =
     import.meta.env.VITE_API_URL ||
@@ -875,3 +875,11 @@ export function connectNotificationStream(
 
   return eventSource;
 }
+
+
+
+//---- contact form in public page -----------
+
+export const contactApi = {
+  send: (formData) => request("POST", "/contact", formData, false),
+};
