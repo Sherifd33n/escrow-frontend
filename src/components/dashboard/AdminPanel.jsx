@@ -12,7 +12,7 @@ import { sseEmitter } from "../../utils/useSSE";
 import AIDisputeAnalysisCard from "./AIDisputeAnalysisCard";
 import DisputeResolveModal from "./DisputeResolveModal";
 import KYCEditModal from "./KYCEditModal";
-import AdminSubscriptionModal from "./AdminSubscriptionModal";
+// import AdminSubscriptionModal from "./AdminSubscriptionModal";
 import AdminPlatformOpsTab from "./AdminPlatformOpsTab";
 
 const AdminPanel = ({ onBack, onLogout }) => {
@@ -51,7 +51,7 @@ const AdminPanel = ({ onBack, onLogout }) => {
     role: "",
     plan: "",
   });
-  const [subscribingUser, setSubscribingUser] = useState(null);
+  // const [subscribingUser, setSubscribingUser] = useState(null);
 
   // Admin Reviews state
   const [adminReviewsList, setAdminReviewsList] = useState([]);
@@ -2144,10 +2144,12 @@ const AdminPanel = ({ onBack, onLogout }) => {
                   <span className="msym" style={{ color: T.accent, fontSize: 24 }}>
                     manage_accounts
                   </span>
-                  User Management & Subscriptions
+                  User Management
+                  {/* User Management & Subscriptions */}
                 </h2>
                 <p style={{ color: T.gray500, fontSize: 13.5, margin: 0 }}>
-                  View all registered accounts, manage KYC levels, and grant or modify member subscription plans.
+                  View all registered accounts and manage KYC levels.
+                  {/* View all registered accounts, manage KYC levels, and grant or modify member subscription plans. */}
                 </p>
               </div>
 
@@ -2200,6 +2202,7 @@ const AdminPanel = ({ onBack, onLogout }) => {
                   color: "#4f46e5",
                   bg: "#eef2ff",
                 },
+                /* Subscribed (Paid) KPI card (commented out for now)
                 {
                   l: "Subscribed (Paid)",
                   v: userStats ? (userStats.totalSubscribed || 0).toLocaleString() : "—",
@@ -2210,6 +2213,7 @@ const AdminPanel = ({ onBack, onLogout }) => {
                   color: "#d97706",
                   bg: "#fffbeb",
                 },
+                */
                 {
                   l: "KYC Verified",
                   v: userStats ? userStats.verifiedUsers.toLocaleString() : "—",
@@ -2338,7 +2342,7 @@ const AdminPanel = ({ onBack, onLogout }) => {
                 </select>
               </div>
 
-              {/* Subscription Plan Select */}
+              {/* Subscription Plan Select (commented out for now)
               <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                 <span style={{ fontSize: 12, fontWeight: 600, color: T.gray500 }}>Plan:</span>
                 <select
@@ -2364,6 +2368,7 @@ const AdminPanel = ({ onBack, onLogout }) => {
                   <option value="free">Free / None</option>
                 </select>
               </div>
+              */}
 
               {/* Reset Filters */}
               {(userFilters.search || userFilters.role || userFilters.plan) && (
@@ -2435,7 +2440,7 @@ const AdminPanel = ({ onBack, onLogout }) => {
                         "User",
                         "Role",
                         "KYC Status",
-                        "Subscription Plan",
+                        // "Subscription Plan",
                         "Wallet Balance",
                         "Joined",
                         "Actions",
@@ -2552,7 +2557,7 @@ const AdminPanel = ({ onBack, onLogout }) => {
                             </div>
                           </td>
 
-                          {/* Subscription Plan Column */}
+                          {/* Subscription Plan Column (commented out for now)
                           <td style={{ padding: "12px 14px" }}>
                             {planMeta && isSubActive ? (
                               <div style={{ display: "inline-flex", flexDirection: "column", gap: 2 }}>
@@ -2613,6 +2618,7 @@ const AdminPanel = ({ onBack, onLogout }) => {
                               </span>
                             )}
                           </td>
+                          */}
 
                           {/* Wallet Balance */}
                           <td
@@ -2641,6 +2647,7 @@ const AdminPanel = ({ onBack, onLogout }) => {
                           {/* Actions Column */}
                           <td style={{ padding: "12px 14px" }}>
                             <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "nowrap" }}>
+                              {/* Subscribe / Manage Plan button (commented out for now)
                               <Btn
                                 variant="outline"
                                 style={{
@@ -2658,6 +2665,7 @@ const AdminPanel = ({ onBack, onLogout }) => {
                                 </span>
                                 {isSubActive ? "Manage Plan" : "Subscribe"}
                               </Btn>
+                              */}
                               {u.role !== "admin" && (
                                 <button
                                   onClick={() => handleDeleteUser(u)}
@@ -4011,13 +4019,14 @@ const AdminPanel = ({ onBack, onLogout }) => {
           onSaved={loadKYCQueue}
           getSecureFileUrl={getSecureFileUrl}
         />
-        {/* Admin Subscription Management Modal */}
+        {/* Admin Subscription Management Modal (commented out for now)
         <AdminSubscriptionModal
           user={subscribingUser}
           isOpen={!!subscribingUser}
           onClose={() => setSubscribingUser(null)}
           onSaved={loadUsers}
         />
+        */}
       </div>
     </div>
   );
