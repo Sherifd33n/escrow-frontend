@@ -154,12 +154,23 @@ export default function App() {
     navigate("home");
   };
 
-  const Dashboard =
-    user?.role === "admin"
-      ? AdminPanel
-      : user?.role === "provider"
-        ? VendorDashboard
-        : ClientDashboard;
+  const STAFF_ROLES = new Set([
+    "admin",
+    "platform_admin",
+    "ops_support",
+    "ops_verification",
+    "ops_finance_analyst",
+    "ops_finance_approver",
+    "ops_dispute",
+    "ops_risk",
+    "auditor",
+  ]);
+
+  const Dashboard = STAFF_ROLES.has(user?.role)
+    ? AdminPanel
+    : user?.role === "provider"
+      ? VendorDashboard
+      : ClientDashboard;
 
   return (
     <>
